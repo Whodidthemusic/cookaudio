@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>COOK Manual — COOK 20.1 Beta</title>
+<meta name="description" content="The official COOK manual: setup, every panel, recording, beats, mixing, exporting and shortcuts, with screenshots.">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:900;src:url(../assets/barlow-condensed-black.ttf) format("truetype");font-display:swap}
+:root{--bg:#080808;--fg:#eeede9;--dim:#a9a8a3;--line:#2c2c2a;--accent:#ff5a1f;--link:#4da3ff;--display:"Barlow Condensed",Impact,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--link)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,3vw,40px);border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(8,8,8,.94);backdrop-filter:blur(6px);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font:900 28px/1 var(--display)}
+.brand img{width:30px;height:30px}
+.top nav a{color:var(--dim);text-decoration:none;margin-left:18px;font-weight:600}.top nav a:hover{color:var(--fg)}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+aside{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;padding:28px 0}
+aside p{margin:0 0 10px;font:900 20px/1 var(--display);letter-spacing:.02em;color:var(--dim);text-transform:uppercase}
+aside ol{margin:0;padding:0 0 0 30px;font-size:14.5px;line-height:1.45}aside li{margin:5px 0;color:var(--dim)}
+aside a{color:var(--dim);text-decoration:none}aside a:hover,aside a.on{color:var(--fg)}
+main{padding:28px 0 80px;max-width:820px}
+.hero h1{font:900 clamp(56px,8vw,112px)/.9 var(--display);margin:8px 0 6px;letter-spacing:-.01em}
+.hero .sub{font:900 clamp(22px,2.4vw,32px)/1 var(--display);color:var(--accent);text-transform:uppercase;margin:0 0 6px}
+main h2{font:900 clamp(36px,4vw,52px)/1 var(--display);margin:64px 0 14px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:70px}
+main h3{font-size:21px;margin:34px 0 8px;scroll-margin-top:70px}
+main p,main li{color:#dcdbd6}strong{color:#fff}
+figure{margin:22px 0 26px}figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+figcaption{font-size:14px;color:var(--dim);margin-top:8px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15.5px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#fff}
+code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.92em}
+.foot{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);font-size:14px}
+.totop{position:fixed;right:18px;bottom:18px;background:#1a1a19;border:1px solid var(--line);color:var(--fg);border-radius:20px;padding:8px 14px;text-decoration:none;font-size:14px}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none;border-bottom:1px solid var(--line);padding:20px 0}.top nav a.hide{display:none}}
+@media print{.top,aside,.totop{display:none}.wrap{display:block}body{background:#fff;color:#000}main p,main li,strong{color:#000}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="../"><img src="../assets/icon.png" alt="">COOK</a><nav><a class="hide" href="../#features">Features</a><a href="../feedback/">Feedback</a><a href="../#download">Download</a></nav></header>
+<div class="wrap">
+<aside aria-label="Manual contents"><p>Contents</p><ol><li><a href="#welcome-to-cook">Welcome to COOK</a></li><li><a href="#install-and-first-setup">Install and first setup</a></li><li><a href="#a-tour-of-the-screen">A tour of the screen</a></li><li><a href="#browser-finding-sounds">Browser: finding sounds</a></li><li><a href="#arrangement-building-the-song">Arrangement: building the song</a></li><li><a href="#recording">Recording</a></li><li><a href="#sequencer-making-beats">Sequencer: making beats</a></li><li><a href="#piano-roll-melodies-and-bends">Piano Roll: melodies and bends</a></li><li><a href="#sample-lab-tune-stretch-and-chop">Sample Lab: tune, stretch and chop</a></li><li><a href="#clip-lab-and-stems">Clip Lab and stems</a></li><li><a href="#instruments-plugins-and-chords">Instruments, plugins and chords</a></li><li><a href="#mixer-and-effects">Mixer and effects</a></li><li><a href="#automation-making-things-move">Automation: making things move</a></li><li><a href="#chain-gang-wordplay-and-ara-plugins">CHAIN GANG, WORDPLAY and ARA plugins</a></li><li><a href="#multiplayer-and-cook-sessions">Multiplayer and COOK Sessions</a></li><li><a href="#import-open-save-and-export">Import, open, save and export</a></li><li><a href="#make-it-yours">Make it yours</a></li><li><a href="#settings-and-housekeeping">Settings and housekeeping</a></li><li><a href="#keyboard-and-mouse-shortcuts">Keyboard and mouse shortcuts</a></li><li><a href="#troubleshooting-and-help">Troubleshooting and help</a></li></ol></aside>
+<main id="top">
+<div class="hero"><p class="sub">Official manual</p><h1>COOK 20.1 Beta</h1></div>
+
+<p>Updated December 1, 2026</p>
+<h2 id="welcome-to-cook">Welcome to COOK</h2>
+<p>COOK is a free digital audio workstation for Windows: a full studio for making beats, recording vocals, arranging songs and mixing them, with no subscription. You own it.</p>
+<p>It was built by a producer with more than thirty years of making records, so the good sound is there from the first click and the controls stay out of your way. You do not need to know music theory. You need ears, taste and something to say.</p>
+<p><strong>How to use this manual</strong></p>
+<ul>
+<li>New to COOK? Read <em>Install and first setup</em> and <em>A tour of the screen</em>, then take the walkthrough that opens on first launch. Those three get you making music in minutes.</li>
+<li>Looking for one thing? Jump to the section named after the panel you are in. Every section starts with what that panel is for, then the steps.</li>
+<li>Short on time? <em>Keyboard and mouse shortcuts</em> near the end fits on one screen.</li>
+</ul>
+<p><strong>Two habits that make COOK faster</strong></p>
+<ul>
+<li><strong>Hover over anything.</strong> The hint display at the top of the window tells you what a control does and which keys change it.</li>
+<li><strong>Right-click everything.</strong> Clips, knobs, track names, the tempo and the empty background all have menus with the options that belong to them.</li>
+</ul>
+<h2 id="install-and-first-setup">Install and first setup</h2>
+<p>COOK runs on 64-bit Windows 10 and 11. The installer is a free download from <a href="https://cookaudio.app">cookaudio.app</a> and installs for your Windows user only, so it needs no administrator access.</p>
+<ol>
+<li>Download the COOK installer from cookaudio.app and run it. Windows may warn about an unknown publisher because this is a beta; choose to run it anyway.</li>
+<li>Open COOK. It opens full screen, with a short startup sound.</li>
+<li>Click <strong>SETUP</strong> at the top right. Choose your audio interface, its sample rate and a buffer size, then close the window. COOK remembers these.</li>
+<li>Follow the <strong>Quick start walkthrough</strong> that opens by itself. Its cards point at each part of COOK and tick themselves off as you try things.</li>
+</ol>
+<p><strong>Choosing a buffer size.</strong> A small buffer (128 or 256 samples) means less delay when you play keys or monitor your voice. A larger one (512 or 1024) gives your computer more room for heavy plugins. If you hear crackles, raise it.</p>
+<p><strong>Using an ASIO interface?</strong> Install the driver from the interface's maker first; it does not come with COOK. If another program is holding the interface or a MIDI device, COOK tells you so instead of failing silently.</p>
+<p><strong>The walkthrough again.</strong> It lives in <strong>Help &gt; Quick start walkthrough...</strong> whenever you want it. Drag its card out of the way if it covers something, and press Escape to close it.</p>
+<p><strong>Updating.</strong> When a newer COOK is out, a <strong>NEW UPDATE</strong> pill appears inside COOK (it only checks when you are online). Close COOK and run the new installer into the same folder. Your projects, presets and settings stay where they are.</p>
+<p><strong>Removing COOK.</strong> Use Windows Settings &gt; Apps, or <em>Uninstall COOK</em> in the Start menu. Only what the installer put there is removed; your own projects stay.</p>
+<h2 id="a-tour-of-the-screen">A tour of the screen</h2>
+<p>COOK is one window made of panels you can show, hide, dock and float. The toolbar across the top runs the whole session; the numbers below match the picture.</p>
+<figure><a href="img/overview.webp" target="_blank" rel="noopener"><img src="img/overview.webp" width="1600" height="900" loading="lazy" decoding="async" alt="The COOK window with numbered callouts on the toolbar and panels"></a><figcaption>The COOK window with numbered callouts on the toolbar and panels</figcaption></figure>
+
+<ol>
+<li><strong>Transport.</strong> Back to start, Play and Stop. Space plays and stops from anywhere.</li>
+<li><strong>Clock.</strong> Where the playhead is, in minutes, seconds and milliseconds. The small 4/4 is the time signature.</li>
+<li><strong>Tempo.</strong> The song's speed in beats per minute. Click the top half of the digits to go up, the bottom half to go down, or drag. Right-click for the time signature and tempo automation.</li>
+<li><strong>OUT.</strong> The master volume knob.</li>
+<li><strong>SONG, TAP and CLICK.</strong> SONG switches between playing the whole song and looping the current pattern. TAP sets the tempo from your clicks. CLICK turns the metronome on; right-click it for its sound and volume.</li>
+<li><strong>Snap.</strong> How finely clips and notes snap to the grid. Press G to turn the grid lock on and off.</li>
+<li><strong>TRIM.</strong> Sets the master to a safe level (about -6 dB) from the loudest part you have played. Play the loud section first, then press it.</li>
+<li><strong>Panel buttons.</strong> Show or hide the Arrangement, the Sequencer and the Mixer.</li>
+<li><strong>+ Track, IMPORT, Open, Save, SETUP.</strong> Add tracks, bring audio in, open and save projects, and set up your audio interface.</li>
+<li><strong>Multiplayer and the hint display.</strong> The controller icon starts a Multiplayer room. The long bar next to it is the hint display: it explains whatever your mouse is over.</li>
+<li><strong>Browser.</strong> Your sounds: COOK KITS, your own folders and favorites.</li>
+<li><strong>Arrangement.</strong> The timeline where the song is built from tracks and clips.</li>
+<li><strong>Sample Lab and Sequencer.</strong> Tabs that share one panel: the step Sequencer and Sample Lab.</li>
+<li><strong>Mixer.</strong> A channel strip per track, with effects, EQ and meters.</li>
+</ol>
+<p><strong>Moving panels around.</strong> Each panel has its own title bar with minimise, float and a menu (the three dots). Drag the edges between panels to resize them. <strong>View &gt; Restore default workspace</strong> puts everything back.</p>
+<p><strong>The Piano Roll</strong> opens from a Sequencer row or with the panel buttons, and can float as its own window.</p>
+<h2 id="browser-finding-sounds">Browser: finding sounds</h2>
+<p>The Browser is where you hear a sound before you use it. <strong>COOK KITS</strong> holds the Carbon and Neon drum kits so you can start straight away.</p>
+<figure><a href="img/browser.webp" target="_blank" rel="noopener"><img src="img/browser.webp" width="212" height="656" loading="lazy" decoding="async" alt="The Browser panel: project, library and favorites buttons, the BPM SYNC lamp, COOK KITS and the preview box"></a><figcaption>The Browser panel: project, library and favorites buttons, the BPM SYNC lamp, COOK KITS and the preview box</figcaption></figure>
+
+<p><strong>The three buttons at the top</strong> switch between the current project's sounds, your audio library and your pinned favorites.</p>
+<p><strong>Hearing a sound</strong></p>
+<ol>
+<li>Click a folder to open it. Folders work like an accordion: opening one closes the one that was open beside it.</li>
+<li>Click a sample to hear it. Click the waveform in the preview box at the bottom to hear it from that point.</li>
+<li>Use the preview's volume knob, and Play and Stop, to control what you hear. <strong>Auto</strong> plays each sound as you click it.</li>
+<li>Star a sound to pin it to your favorites.</li>
+</ol>
+<p><strong>Adding your own folders</strong></p>
+<ul>
+<li>Drag a folder from Windows onto the Browser. It is saved as a shortcut and opens.</li>
+<li>Or press <strong>Choose folder</strong> at the bottom. Folders on external drives stay saved even when the drive is unplugged; plug it back in at the same letter and they come back.</li>
+</ul>
+<p><strong>BPM SYNC.</strong> When the BPM SYNC lamp is lit (it is by default), any sound longer than two seconds plays at your project's tempo while you browse, and comes into the project already synced when you drag it in. Sample Lab shows that it is synced, and you can switch it off there for that one sound.</p>
+<p><strong>Using a sound.</strong> Drag it onto an Arrangement track to place it on the timeline, or onto a Sequencer row to play it from steps. Right-click a kit folder and choose <strong>Play folder in AUTODRUM</strong> to spread the whole kit across your keys.</p>
+<h2 id="arrangement-building-the-song">Arrangement: building the song</h2>
+<p>The Arrangement is the timeline. Audio clips, patterns and recorded takes sit on tracks and play from left to right.</p>
+<figure><a href="img/arrangement.webp" target="_blank" rel="noopener"><img src="img/arrangement.webp" width="1124" height="382" loading="lazy" decoding="async" alt="The Arrangement with four coloured tracks of clips, each clip showing its dB box"></a><figcaption>The Arrangement with four coloured tracks of clips, each clip showing its dB box</figcaption></figure>
+
+<h3 id="tracks">Tracks</h3>
+<ul>
+<li><strong>+ Track</strong> adds one or more tracks at once: audio (mono or stereo) or Aux buses, with an optional name prefix.</li>
+<li>Each track header has <strong>M</strong> (mute), <strong>S</strong> (solo), <strong>R</strong> (record arm), a volume and a pan knob, its input and its <strong>Inserts</strong> (effects).</li>
+<li>Right-click a track name for <strong>Rename / colour</strong>, <strong>Duplicate track</strong>, <strong>Routing / sends</strong>, <strong>Send to new Aux</strong> and <strong>Route output to new Aux</strong>. A track's clips always follow its colour.</li>
+<li>Drag a track header up or down to reorder it.</li>
+<li><strong>Ctrl-click</strong> headers to link tracks: volume, pan, mute and solo then move together. <strong>Track &gt; Groups</strong> saves a linked set under a name.</li>
+</ul>
+<figure><a href="img/add-tracks.webp" target="_blank" rel="noopener"><img src="img/add-tracks.webp" width="350" height="316" loading="lazy" decoding="async" alt="The Add tracks window: number of tracks, track type and name prefix"></a><figcaption>The Add tracks window: number of tracks, track type and name prefix</figcaption></figure>
+
+<h3 id="working-with-clips">Working with clips</h3>
+<p>Every clip, audio or pattern, works the same way:</p>
+<table>
+<thead>
+<tr>
+<th>Where you grab</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top half of a clip</td>
+<td>Highlights a stretch of it</td>
+</tr>
+<tr>
+<td>Lower half of a clip</td>
+<td>Moves the clip</td>
+</tr>
+<tr>
+<td>Left or right edge</td>
+<td>Trims the start or end</td>
+</tr>
+<tr>
+<td>Flag in a top corner</td>
+<td>Fades in or out; the dot on a fade bends its curve</td>
+</tr>
+<tr>
+<td>The dB box in the middle</td>
+<td>Sets the clip's own volume</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Hold <strong>Alt</strong> while dragging to ignore the grid. Press <strong>G</strong> to turn the grid lock on and off; <strong>Snap</strong> in the toolbar sets how fine it is.</li>
+<li><strong>Left and Right arrow keys</strong> nudge the selected clips by tiny steps.</li>
+<li><strong>Ctrl+C</strong> and <strong>Ctrl+V</strong> copy and paste at the playhead. <strong>Ctrl+D</strong> duplicates into the next empty bar.</li>
+<li>Right-click a clip for <strong>Duplicate clip</strong>, <strong>Rename</strong>, <strong>Send clip to a Sequencer row</strong> (to chop it in Sample Lab) and <strong>Extract stems</strong>.</li>
+</ul>
+<h3 id="tools-above-the-tracks">Tools above the tracks</h3>
+<ul>
+<li><strong>TUNE</strong> transposes the whole session in semitones. Click the number to type it; right-click for whole tones, semitones or cents.</li>
+<li><strong>The knife</strong> (Shift+C) cuts a clip where you click. Escape goes back to the normal tool.</li>
+<li><strong>Capture</strong> box-selects whole clips on the rows you drag across. Shift adds or removes clips.</li>
+<li><strong>Loop record</strong> (the circle) records over the highlighted range again and again, keeping every take. Right-click it for length, AUTOLOCK and MIDI quantize.</li>
+<li><strong>REC</strong> records the selected instrument into the Arrangement as MIDI or audio.</li>
+<li><strong>FOLLOW</strong> keeps the playhead on screen while the song plays.</li>
+</ul>
+<h3 id="fades-and-crossfades">Fades and crossfades</h3>
+<p>Drag a top-corner flag inward to fade a clip in or out. Where two clips overlap on one track, COOK crossfades them automatically; drag the bottom of the join to make the crossfade longer.</p>
+<figure><a href="img/crossfade.webp" target="_blank" rel="noopener"><img src="img/crossfade.webp" width="700" height="154" loading="lazy" decoding="async" alt="Two overlapping clips crossfading on one track"></a><figcaption>Two overlapping clips crossfading on one track</figcaption></figure>
+
+<h3 id="zoom-scroll-and-loop">Zoom, scroll and loop</h3>
+<ul>
+<li>Every scroll bar is also a zoom control: scroll the wheel over it, or drag either end of it to pull the view in or out. The bottom bar zooms time; the side bar zooms track height.</li>
+<li>Click the timeline ruler to move the playhead; drag along it to highlight a range. <strong>Edit &gt; Loop highlighted range</strong> plays that range round and round.</li>
+<li><strong>Enter</strong> returns to the beginning. Double-click Stop to reset to the start of the song.</li>
+</ul>
+<h2 id="recording">Recording</h2>
+<p>Arm a track and record straight into the Arrangement. Every take is kept, so nothing you play is lost.</p>
+<h3 id="record-a-vocal-or-instrument">Record a vocal or instrument</h3>
+<ol>
+<li>In <strong>SETUP</strong>, pick the audio interface and the input you will record from.</li>
+<li>Click <strong>R</strong> on a track. It arms the track and lets you hear yourself through COOK.</li>
+<li>Click the track's input box (it reads <strong>In 1</strong>) to choose the input and set the input gain.</li>
+<li>Press <strong>J</strong> to start recording. Press <strong>J</strong> again to punch out; press it again to punch back in.</li>
+<li>Press <strong>Space</strong> to stop. Press <strong>Enter</strong> to go back to the beginning.</li>
+</ol>
+<p><strong>J always punches.</strong> It is never used as a piano key, so it works even while your laptop keys are playing an instrument.</p>
+<h3 id="metronome-and-count-in">Metronome and count-in</h3>
+<ul>
+<li><strong>CLICK</strong> in the toolbar turns the metronome on. Right-click it to choose its sound and volume.</li>
+<li><strong>Settings &gt; Metronome sound</strong> offers Clave, Woodblock, Cowbell, Rimshot and Shaker.</li>
+<li>Instrument recordings start after a count-in. <strong>Settings &gt; Instrument recording count-in</strong> sets 4 or 8 clicks. The clock shows COUNT while it counts, and the clicks are never recorded into the clip.</li>
+</ul>
+<h3 id="recording-instruments">Recording instruments</h3>
+<ul>
+<li>Select an instrument's Sequencer row, then press <strong>REC</strong> above the Arrangement to record what you play into the timeline.</li>
+<li><strong>Settings &gt; Keyboard Record button target</strong> decides whether your MIDI keyboard's Record button records the instrument's audio or its MIDI notes.</li>
+<li>The clock button next to REC quantizes recorded MIDI to the grid. Turned off, notes stay exactly as played.</li>
+</ul>
+<h3 id="loop-recording">Loop recording</h3>
+<p>Highlight a range, then click <strong>Loop record</strong> (the circle above the tracks). COOK records the range over and over and keeps every pass as its own take. Right-click the button to set a length in bars and to turn on <strong>AUTOLOCK</strong>.</p>
+<h2 id="sequencer-making-beats">Sequencer: making beats</h2>
+<p>The Sequencer is a step grid with one row per sound. Light the steps and the row plays on those beats. In <strong>PATTERN</strong> mode the current beat loops; in <strong>SONG</strong> mode the whole Arrangement plays.</p>
+<figure><a href="img/sequencer.webp" target="_blank" rel="noopener"><img src="img/sequencer.webp" width="1366" height="470" loading="lazy" decoding="async" alt="The Sequencer with Kick, Snare, Hat and Clap rows and their lit steps"></a><figcaption>The Sequencer with Kick, Snare, Hat and Clap rows and their lit steps</figcaption></figure>
+
+<h3 id="build-a-beat">Build a beat</h3>
+<ol>
+<li>Drag a sound from the Browser onto an empty row, or press <strong>+ Sampler</strong> and pick a file.</li>
+<li>Click steps to light them. Click a lit step to turn it off.</li>
+<li>Press <strong>Space</strong> to hear it loop.</li>
+<li>Click a row's waveform to hear the sound. Double-click it to edit the sound (see <em>One-Shot Editor</em> below).</li>
+<li>When it grooves, place it in the song: the place button puts the pattern on the selected track at the playhead, the <strong>pen</strong> places it with a click, and <strong>paint</strong> drags out repeats.</li>
+</ol>
+<h3 id="the-toolbar">The toolbar</h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pattern box</td>
+<td>Picks which pattern you are editing</td>
+</tr>
+<tr>
+<td><strong>New</strong> / <strong>Clone</strong></td>
+<td>A fresh pattern, or a copy with its notes and steps</td>
+</tr>
+<tr>
+<td><strong>STEPS</strong></td>
+<td>1 to 64 steps. Wheel or drag; Shift+wheel jumps by 16; right-click for 16, 32, 48 or 64</td>
+</tr>
+<tr>
+<td><strong>SWING</strong></td>
+<td>Plays every second sixteenth late. Top half up, bottom half down; right-click for straight and common amounts (67% is a triplet feel)</td>
+</tr>
+<tr>
+<td><strong>+ Sampler</strong> / <strong>+ VST</strong></td>
+<td>Add a sample row, or a VST3 instrument with its own mixer channel</td>
+</tr>
+<tr>
+<td><strong>ROLL</strong></td>
+<td>Opens the selected row in the Piano Roll (Alt-click a row's steps does the same)</td>
+</tr>
+<tr>
+<td>Piano icon (KEYS)</td>
+<td>Typing piano, Ctrl+T: your laptop keys play the selected row</td>
+</tr>
+<tr>
+<td>Bars icon (GRAPH)</td>
+<td>Per-step pitch, velocity, pan, fine tuning and modulation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="graph-shape-every-step">GRAPH: shape every step</h3>
+<p>Press the bars icon and a lane opens under the rows. Drag across the bars to set each step. Right-drag draws a ramp, <strong>Alt</strong> resets a step, and <strong>Ctrl</strong> changes every active step at once. Drag the divider up for a taller graph.</p>
+<figure><a href="img/graph.webp" target="_blank" rel="noopener"><img src="img/graph.webp" width="1366" height="654" loading="lazy" decoding="async" alt="GRAPH open under the Sequencer, showing a velocity bar for each step"></a><figcaption>GRAPH open under the Sequencer, showing a velocity bar for each step</figcaption></figure>
+
+<h3 id="rows">Rows</h3>
+<ul>
+<li>Each row has <strong>M</strong> and <strong>S</strong>, a volume knob and a pan knob. Right-click the row name for <strong>Rename / colour</strong> and cut groups.</li>
+<li>Steps you place also show as dots in the Piano Roll, so you can switch to notes at any time.</li>
+<li>The playhead lights each column of steps as it passes, in the colours you set in the Theme.</li>
+</ul>
+<h3 id="one-shot-editor">One-Shot Editor</h3>
+<p>A sound of five seconds or less, such as a kick, snare, 808, hat or cymbal, opens in the <strong>One-Shot Editor</strong> when you double-click its waveform. It has the same tuning tools as Sample Lab: a semitone picker with its display, and a fine tune knob that moves freely between semitones. Short sounds are too short to chop, so the chop tools are put away; press <strong>SAMPLE LAB</strong> to send the sound to Sample Lab if you want to chop it anyway. Longer sounds open straight in Sample Lab.</p>
+<figure><a href="img/one-shot.webp" target="_blank" rel="noopener"><img src="img/one-shot.webp" width="1366" height="654" loading="lazy" decoding="async" alt="The One-Shot Editor: Volume, Pan, Semitone, Tune and Shift, with CROP and SAMPLE LAB above the waveform and the eight tabs below"></a><figcaption>The One-Shot Editor: Volume, Pan, Semitone, Tune and Shift, with CROP and SAMPLE LAB above the waveform and the eight tabs below</figcaption></figure>
+
+<p>The pop-up moves out of the way when you click outside it. A click on its waveform plays the whole sound on the press; a double-click sets where playback starts.</p>
+<h2 id="piano-roll-melodies-and-bends">Piano Roll: melodies and bends</h2>
+<p>The Piano Roll is where notes are drawn, stretched and bent into each other. Open it with <strong>ROLL</strong> in the Sequencer, or Alt-click a row's steps.</p>
+<figure><a href="img/piano-roll.webp" target="_blank" rel="noopener"><img src="img/piano-roll.webp" width="1000" height="600" loading="lazy" decoding="async" alt="The Piano Roll with notes drawn on the grid and the keyboard down the left"></a><figcaption>The Piano Roll with notes drawn on the grid and the keyboard down the left</figcaption></figure>
+
+<h3 id="drawing-notes">Drawing notes</h3>
+<ol>
+<li>Click to draw a note. Drag its right edge to set its length.</li>
+<li>Drag a note to move it. Right-click a note, or right-drag across notes, to delete.</li>
+<li><strong>Ctrl+B</strong> duplicates the selection to the right.</li>
+<li>Steps from the Sequencer show here as dots, and notes drawn here play from the same row.</li>
+</ol>
+<h3 id="pitch-modes-and-scales">Pitch modes and scales</h3>
+<ul>
+<li><strong>Notes</strong> snap to semitones, <strong>Scale</strong> to the key you choose, and <strong>Free</strong> lets a note sit anywhere between notes. Hold <strong>Ctrl</strong> for Free pitch for a moment.</li>
+<li><strong>Scale lock</strong>: locked, new and moved notes snap to the scale; unlocked, the scale is only highlighted.</li>
+<li><strong>Ghost notes</strong> shows the other rows' notes faintly behind this one, so parts fit together.</li>
+</ul>
+<h3 id="bonds-notes-that-bend">Bonds: notes that bend</h3>
+<p>A bond makes one note or chord bend into the next, instead of starting fresh.</p>
+<ul>
+<li>Turn on <strong>BOND</strong> and draw a note right where another ends: it joins and bends into the new pitch.</li>
+<li>Already have chords in a pattern? <strong>Right-click between two notes or chords</strong> and choose <strong>Add Bond</strong>. Right-click on a bond's curve for <strong>Remove Bond</strong>.</li>
+<li>Shape a bend with the pitch tool, and cut it apart with the scissors (the knife).</li>
+<li>The atom button shows the curves on every note.</li>
+<li>Notes without a bond never bend, and what you see is what you hear: every bond on screen bends in the sound.</li>
+</ul>
+<h3 id="expression">Expression</h3>
+<p>The expression lane under the notes sets velocity and fine pitch per note, plus pan, slide and pressure for MPE instruments. <strong>Independent notes</strong> keeps each note's bend to itself; <strong>Universal</strong> bends the audio up to 48 semitones.</p>
+<h2 id="sample-lab-tune-stretch-and-chop">Sample Lab: tune, stretch and chop</h2>
+<p>Sample Lab works on the sound of one Sequencer row: tune it, fit it to the tempo, shape it and chop it until it belongs in the song. Open it by double-clicking a row's waveform (sounds longer than five seconds) or with its tab next to the Sequencer.</p>
+<figure><a href="img/sample-lab.webp" target="_blank" rel="noopener"><img src="img/sample-lab.webp" width="1366" height="614" loading="lazy" decoding="async" alt="Sample Lab on its ENVELOPE tab, with the envelope drawn over the waveform"></a><figcaption>Sample Lab on its ENVELOPE tab, with the envelope drawn over the waveform</figcaption></figure>
+
+<h3 id="play-it-straight-away">Play it straight away</h3>
+<p>As soon as a sound is open, your laptop keys play it; the little keyboard shows the notes you play. Click the waveform to hear the sound from that point. <strong>PLAY</strong> and <strong>STOP</strong> play the highlighted part, and the space bar plays and stops Sample Lab when you have clicked its panel name. <strong>POLY</strong> lets notes overlap; <strong>LOOP</strong> holds the root note while you adjust a loop.</p>
+<p>Scroll over the waveform, or drag either end of its scroll bar, to zoom in and out.</p>
+<h3 id="tuning">Tuning</h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semitone arrows and display</td>
+<td>Whole semitones up or down, shown as a number. Click the top half of the display to go up, the bottom half to go down</td>
+</tr>
+<tr>
+<td><strong>TUNE</strong></td>
+<td>Fine pitch between semitones, -100 to +100 cents. Double-click: zero</td>
+</tr>
+<tr>
+<td><strong>Shift</strong></td>
+<td>Slides every hit of this row up to one step early or late</td>
+</tr>
+<tr>
+<td>Root note</td>
+<td>The note the sound plays at its own pitch. Change it and the sound follows on play, on click and from MIDI</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-tabs">The tabs</h3>
+<p><strong>SOURCE</strong>, <strong>TIME</strong>, <strong>TONE</strong>, <strong>ECHO / FAT</strong>, <strong>VOICE</strong>, <strong>LEVELS</strong>, <strong>ENVELOPE</strong> and <strong>MIDI ECHO</strong> hold the deeper settings. The ones you will use most:</p>
+<ul>
+<li><strong>TIME</strong> fits the sound to the song. <strong>TEMPO SYNC</strong> stretches it to the project tempo and keeps following when the tempo changes, without changing pitch. Sample Lab finds the sound's own tempo; right-click to halve or double it. The <strong>Speed</strong> arrows change the speed by a BPM step you pick (2.5, 5 or 10).</li>
+<li><strong>VOICE</strong> sets the cut group: sounds that share a number cut each other off, like an open hat choked by a closed one.</li>
+<li><strong>ENVELOPE</strong> draws the attack, hold, decay, sustain and release.</li>
+<li><strong>MIDI ECHO</strong> repeats every note played into this sound.</li>
+</ul>
+<p>Flags such as <strong>REVERSE</strong>, <strong>NORMALIZE</strong>, <strong>POLARITY</strong>, <strong>REMOVE DC</strong> and <strong>SWAP L/R</strong> switch on with a click.</p>
+<h3 id="chop-it-up">Chop it up</h3>
+<ol>
+<li>Press <strong>CHOP</strong>. Sample Lab finds the hits and marks them. Drag a marker to move it, or press <strong>Shift+M</strong> to add one at the playhead.</li>
+<li>Play the chops from your keys. With <strong>Chops on keys</strong>, each chop has its own key, upward from the root note.</li>
+<li>Press <strong>SEND TO PATTERN</strong>. The row becomes a chop instrument, and a new pattern plays the chops back in order at their original timing, all on one row. Attack and Release shape every chop.</li>
+<li><strong>SNAP</strong> decides whether the chops land on the grid or exactly where they sat in the sound.</li>
+</ol>
+<p><strong>CROP</strong> trims the sound to the highlighted part. Undo brings it back.</p>
+<h3 id="chords-from-one-sound">Chords from one sound</h3>
+<p>The piano button opens the chord page for this sound; chords are off until you switch them on. See <em>Instruments, plugins and chords</em> for how the chord page works.</p>
+<h2 id="clip-lab-and-stems">Clip Lab and stems</h2>
+<p>Click an audio clip in the Arrangement and the Sample Lab panel becomes <strong>Clip Lab</strong> for that one clip: its pitch, speed, tempo, timing and stems. Changes there affect only that clip in the song.</p>
+<figure><a href="img/clip-lab.webp" target="_blank" rel="noopener"><img src="img/clip-lab.webp" width="1366" height="654" loading="lazy" decoding="async" alt="Clip Lab for a selected clip: stem selector, Pitch and Speed with their arrows, PLAY and STOP, CROP, SPLIT and APPLY BLUR"></a><figcaption>Clip Lab for a selected clip: stem selector, Pitch and Speed with their arrows, PLAY and STOP, CROP, SPLIT and APPLY BLUR</figcaption></figure>
+
+<h3 id="fit-a-clip-to-the-song">Fit a clip to the song</h3>
+<ul>
+<li><strong>Pitch</strong> shifts the clip without changing its length. The arrows move whole semitones.</li>
+<li><strong>Speed</strong> changes the length without changing the pitch (2x is half as long). The arrows step it by 2.5, 5 or 10 BPM.</li>
+<li><strong>Source BPM</strong> is COOK's estimate of the clip's tempo. Edit it if it is wrong; right-click for half, double or original timing.</li>
+<li>Turn on the timing button and drag a handle to move one hit without touching the rest.</li>
+</ul>
+<h3 id="chop-a-clip-in-place">Chop a clip in place</h3>
+<p><strong>CHOP</strong> finds the hits in the clip and marks them. Click a chop to hear it, drag a chop out to the Sequencer or the Arrangement, or press <strong>SPLIT</strong> to cut the clip at every marker on its own track. <strong>CROP</strong> keeps only the highlighted part. <strong>APPLY BLUR</strong> renders the Blur effect into a new file; the original stays safe and Undo works.</p>
+<h3 id="stems-split-a-song-into-parts">Stems: split a song into parts</h3>
+<p>COOK can pull <strong>vocals, melody, bass and drums</strong> out of a mixed song on your own computer. Nothing is uploaded.</p>
+<p><strong>Hear one part in the song</strong></p>
+<p>Pick <strong>Solo Vocals</strong>, <strong>Bass</strong>, <strong>Drums</strong> or <strong>Instruments</strong> from the stem selector in Clip Lab, or right-click the waveform for <strong>Stem Solo</strong>. <strong>All / Original</strong> brings the full mix back. The first time takes a while because COOK separates the audio; after that it is instant.</p>
+<p><strong>Extract stems onto their own tracks</strong></p>
+<ol>
+<li>Right-click an audio clip and choose <strong>Extract stems...</strong>.</li>
+<li>Click <strong>VOCALS</strong>, <strong>MELODY</strong>, <strong>BASS</strong> or <strong>DRUMS</strong> to choose which you want. Shift-click one to solo it.</li>
+<li>Press <strong>PREVIEW</strong> to hear them first.</li>
+<li>Press <strong>EXTRACT SELECTED</strong>. Only the stems you chose land on new tracks, lined up with the original. The source is kept and Undo works.</li>
+</ol>
+<p><strong>File &gt; Cancel stem extraction</strong> stops a long job. A portable ZIP carries both the original and the separated files.</p>
+<h2 id="instruments-plugins-and-chords">Instruments, plugins and chords</h2>
+<h3 id="add-an-instrument">Add an instrument</h3>
+<ol>
+<li>In the Sequencer, press <strong>+ VST</strong>. The instrument list is sorted into folders by maker, A to Z.</li>
+<li>Pick an instrument. It gets its own Sequencer row and its own mixer channel, and its window opens.</li>
+<li>Play it from your laptop keys straight away, or from a MIDI keyboard. <strong>KEYS</strong> in the window's header turns laptop-key playing off.</li>
+<li>Draw its notes in the Piano Roll, light its steps, or record what you play with <strong>REC</strong>.</li>
+</ol>
+<h3 id="the-instrument-window-header">The instrument window header</h3>
+<p>Every instrument window has the same header:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VOL</strong></td>
+<td>The instrument's volume. It is the same knob as the row's volume in the Sequencer</td>
+</tr>
+<tr>
+<td>Semitone arrows and display</td>
+<td>Transpose in whole semitones, with the amount shown</td>
+</tr>
+<tr>
+<td><strong>TUNE</strong></td>
+<td>Fine tuning, freely between one semitone and the next</td>
+</tr>
+<tr>
+<td><strong>SHIFT</strong></td>
+<td>Slides the row's notes freely earlier or later between steps</td>
+</tr>
+</tbody>
+</table>
+<h3 id="plugins-that-come-with-cook">Plugins that come with COOK</h3>
+<p>These are already inside COOK and appear in the lists without installing anything:</p>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AUNTIE</td>
+<td>Mono and poly synthesizer</td>
+</tr>
+<tr>
+<td>ELIXIR</td>
+<td>Wavetable synthesizer</td>
+</tr>
+<tr>
+<td>CRISIS</td>
+<td>Multi-engine synth with four engine slots, glitch effects and CHAOS randomizing</td>
+</tr>
+<tr>
+<td>GENESIS (by EgoCorp)</td>
+<td>A synth that breeds new sounds from two parent sounds</td>
+</tr>
+<tr>
+<td>NPCsample</td>
+<td>16-pad sampler and chopper</td>
+</tr>
+<tr>
+<td>AUTODRUM</td>
+<td>COOK's drum instrument</td>
+</tr>
+<tr>
+<td>CHAIN GANG</td>
+<td>Vocal rack of 24 effects with WORDPLAY</td>
+</tr>
+<tr>
+<td>Low End Theory</td>
+<td>Lo-fi tape effect</td>
+</tr>
+<tr>
+<td>NODES</td>
+<td>Effects</td>
+</tr>
+<tr>
+<td>Meterama</td>
+<td>Scopes, meters and neon displays</td>
+</tr>
+<tr>
+<td>Staples, JUMPSKIP, Steve73</td>
+<td>COOK's built-in effects and console</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Your own plugins.</strong> COOK finds VST3 plugins installed in the usual Windows folder when it scans. If one is missing, open an effect slot or <strong>+ VST</strong> and choose <strong>Scan / retry installed VST3 / VST2 plugins</strong>, wait for the scan to finish, then open the list again. <strong>Plugin folders / scan report</strong> adds an unusual install folder and lists any plugin that failed.</p>
+<h3 id="chords">Chords</h3>
+<p>Every instrument and sampler row has a chord page: the piano icon in its window opens it.</p>
+<ol>
+<li>Switch chords <strong>on</strong>. Every key now plays a whole chord; off, every key plays one note.</li>
+<li>Pick the <strong>key</strong>, <strong>major or minor</strong>, and a <strong>style</strong> (genre).</li>
+<li>Pads 1 to 4 are a progression in order; pads 5 to 7 are chords that go with it. The octave arrows reach seven more chords per octave from the same style.</li>
+<li>Roll the dice for a fresh set from this style, or from every style.</li>
+</ol>
+<p><strong>Feel controls.</strong> <strong>Offset</strong> spreads the notes of each chord up to 80 ms apart, like a strum; <strong>Humanize</strong> varies each note's velocity; <strong>Glide</strong> bends one chord into the next (the instrument needs MPE on); <strong>Legato</strong> glides only when you press the next chord before letting go, <strong>Porta</strong> always slides in.</p>
+<h3 id="autodrum">AUTODRUM</h3>
+<p>AUTODRUM spreads a folder of samples across your keys or pads, so one row plays a whole kit. Add it with <strong>+ VST</strong>, choose a sample folder, and play. It offers keyboard, 8-pad and 16-pad layouts, slot locks and a live shuffle. Right-click a Browser kit folder and choose <strong>Play folder in AUTODRUM</strong> to load a kit in one step. Cut groups make sounds stop each other, like open and closed hats.</p>
+<h2 id="mixer-and-effects">Mixer and effects</h2>
+<p>Every track, instrument and Aux has a channel in the Mixer: a fader, pan, meters, a built-in strip and ten effect slots. The <strong>MASTER</strong> channel on the left carries the whole mix.</p>
+<figure><a href="img/mixer.webp" target="_blank" rel="noopener"><img src="img/mixer.webp" width="1366" height="654" loading="lazy" decoding="async" alt="The Mixer in its CONSOLE look: VU meters, IN, DYN and EQ sections, faders, and the effect slots on the right"></a><figcaption>The Mixer in its CONSOLE look: VU meters, IN, DYN and EQ sections, faders, and the effect slots on the right</figcaption></figure>
+
+<h3 id="faders-pan-and-meters">Faders, pan and meters</h3>
+<ul>
+<li>Drag a fader to set the level. Hold <strong>Ctrl</strong> for fine moves; double-click to reset.</li>
+<li>Click a meter to switch between Peak, VU and a stereo waveform; right-click it for meter colours. Yellow is -12 dB, orange -3 dB, red is clipping.</li>
+<li>Meters drop the moment the audio stops, unless a reverb or delay is still ringing.</li>
+<li>Drag the scroll bar under the channels to reach more of them.</li>
+</ul>
+<h3 id="effects">Effects</h3>
+<ol>
+<li>Click an empty effect slot to insert an effect: a Staples effect, a plugin that came with COOK, or one of your own.</li>
+<li>Click a slot's name to open its window. Click its lamp to switch it on and off; <strong>Ctrl-click</strong> to hear only that effect.</li>
+<li>Each slot has a wet/dry knob. Right-click a slot to replace or remove the effect.</li>
+<li><strong>Save FX rack preset</strong> and <strong>Load FX rack preset</strong> (in the slot menu) keep a whole chain of effects to reuse.</li>
+</ol>
+<p><strong>Staples</strong>, COOK's own effects: <strong>EQ</strong>, <strong>Compressor</strong>, <strong>Delay</strong> and <strong>Reverb</strong>. <strong>Add Staples channel strip</strong> puts a compressor and an EQ on a track in one step; <strong>Add Trim</strong> and <strong>Add Soft clip</strong> are there too.</p>
+<p><strong>The built-in strip.</strong> Open the <strong>IN</strong>, <strong>DYN</strong> and <strong>EQ</strong> sections on a channel; the lit key switches a section on or off. The quick EQ graph lets you drag frequency and gain directly; the width control sets how wide each band is.</p>
+<h3 id="mixer-looks">Mixer looks</h3>
+<ul>
+<li><strong>CONSOLE</strong> or <strong>CLASSIC</strong> switches between the Steve73 console look and the classic mixer. The sound and routing do not change.</li>
+<li><strong>COMPACT</strong> fits more channel strips on screen; click it again to bring back the effects and EQ.</li>
+</ul>
+<h3 id="aux-buses-and-sends">Aux buses and sends</h3>
+<p>An Aux track is a bus several tracks send to, so one reverb or delay can serve the whole song.</p>
+<ol>
+<li>Right-click a track name and choose <strong>Send to new Aux</strong>.</li>
+<li>Right-click again and choose <strong>Routing / sends</strong> to set the send level, pre-fader or post-fader, and mute.</li>
+<li>Put a reverb or delay in the Aux's effect slot.</li>
+</ol>
+<p><strong>Route output to new Aux</strong> sends a track's whole output there instead, for group processing. COOK stops any routing that would feed back into itself. Aux buses have the same effects, volume, pan and automation as any track; click <strong>I/O</strong> on one for its output, source feeds, hardware input and solo safe.</p>
+<h3 id="getting-the-level-right">Getting the level right</h3>
+<p>Play the loudest part of the song, then press <strong>TRIM</strong> in the toolbar: COOK sets the master so the mix peaks at about -6 dB, leaving room to master later.</p>
+<h2 id="automation-making-things-move">Automation: making things move</h2>
+<p>Any knob can change over the course of the song. Its movement becomes an automation clip on its own lane in the Arrangement, where you shape it like any other clip.</p>
+<h3 id="create-an-automation-clip">Create an automation clip</h3>
+<ol>
+<li>Right-click a knob: a wet/dry knob, a knob inside a COOK effect, a fader, or the tempo.</li>
+<li>Choose <strong>Create automation clip</strong>. A new lane appears in the Arrangement with a clip on it. Automation made from the Mixer always gets its own lane, and the master has a lane of its own.</li>
+<li>Press Play and listen to it move.</li>
+</ol>
+<h3 id="shape-it">Shape it</h3>
+<ul>
+<li>Drag the <strong>points</strong> up and down and along the clip. Hover near a point to grab it; it does not have to be exact.</li>
+<li>Drag the <strong>curve handles</strong> between points to bend the line.</li>
+<li>Right-click on the line to add another point there, above or below an existing one.</li>
+<li>Cut the clip with the <strong>knife</strong>, and drag its top-corner flags to fade it in or out, just like an audio clip.</li>
+<li>Right-click the knob again and choose <strong>Edit automation clip</strong> to jump back to it.</li>
+</ul>
+<figure><a href="img/automation.webp" target="_blank" rel="noopener"><img src="img/automation.webp" width="1366" height="162" loading="lazy" decoding="async" alt="An automation clip on its own lane, with points, curve handles and fade flags"></a><figcaption>An automation clip on its own lane, with points, curve handles and fade flags</figcaption></figure>
+
+<h3 id="tempo-changes">Tempo changes</h3>
+<p>Right-click the tempo display and choose <strong>Create automation clip</strong> to speed the song up or slow it down over time. The same menu has <strong>Copy value</strong> and <strong>Paste value</strong>, and <strong>Time signature</strong>.</p>
+<p><strong>Copy and paste values.</strong> Every knob's right-click menu can copy its value and paste it onto another knob.</p>
+<h2 id="chain-gang-wordplay-and-ara-plugins">CHAIN GANG, WORDPLAY and ARA plugins</h2>
+<figure><a href="img/chain-gang.webp" target="_blank" rel="noopener"><img src="img/chain-gang.webp" width="1600" height="1110" loading="lazy" decoding="async" alt="CHAIN GANG open on a vocal track, with its FX RACK of linked effects"></a><figcaption>CHAIN GANG open on a vocal track, with its FX RACK of linked effects</figcaption></figure>
+
+<figure><a href="img/wordplay.webp" target="_blank" rel="noopener"><img src="img/wordplay.webp" width="1179" height="882" loading="lazy" decoding="async" alt="WORDPLAY inside CHAIN GANG, with lyric lines ready to click and load"></a><figcaption>WORDPLAY inside CHAIN GANG, with lyric lines ready to click and load</figcaption></figure>
+
+<p>CHAIN GANG is the vocal rack that comes with COOK: 24 effects you wire together with patch cords, each with its own little screen that moves with your voice. Its WORDPLAY page reads the lyrics of a vocal clip so you can put effects on a single word or phrase.</p>
+<h3 id="the-fx-rack">The FX RACK</h3>
+<ol>
+<li>Add <strong>CHAIN GANG</strong> to a vocal track's effect slot and open it.</li>
+<li>The <strong>FX RACK</strong> page shows all 24 modules. Drag patch cords between them to set the order the sound travels through.</li>
+<li><strong>PRESETS</strong> saves and loads the whole rack or a single module. <strong>RANDOM</strong> rolls new wiring and settings. <strong>SIZE</strong> makes the window bigger or smaller.</li>
+</ol>
+<h3 id="wordplay-effects-on-words">WORDPLAY: effects on words</h3>
+<p>Click the <strong>microphone</strong> button to open WORDPLAY.</p>
+<ol>
+<li><strong>Click the vocal clip in the Arrangement.</strong> WORDPLAY loads it by itself; there is no capture button to press.</li>
+<li>Press <strong>LYRICS</strong> to transcribe the words. The lyric engine runs on your computer, and <strong>EXPORT</strong> saves the lyrics to a text file.</li>
+<li>With <strong>FOLLOW ON</strong>, the lyrics follow the song as it plays, with the current word large.</li>
+<li>Click a word, or click the ruler at the top of the waveform, to move COOK's playhead there. Press <strong>Enter</strong> to start again from the top of the song.</li>
+<li>Highlight a word or phrase, or drag across the waveform, and drop effects from the <strong>ADD FX</strong> row onto it. Words that carry effects stay lit in teal, so you can always see where they are.</li>
+</ol>
+<p><strong>WORDPLAY and COOK stay in step.</strong> Dragging a range in COOK's Arrangement selects the same stretch in WORDPLAY, and highlighting a stretch in WORDPLAY highlights it on COOK's timeline. WORDPLAY's edits are saved inside your COOK project and undo with the rest of your work.</p>
+<h3 id="other-ara-plugins-melodyne-and-similar">Other ARA plugins (Melodyne and similar)</h3>
+<p>COOK hosts <strong>ARA2</strong> plugins. ARA lets a plugin see a track's clips directly instead of only hearing them play.</p>
+<ul>
+<li>ARA connects by itself; there is nothing to switch on.</li>
+<li>When you add an ARA plugin such as Melodyne to a track, it takes over that track's clip playback, the way those plugins expect.</li>
+<li>Each project remembers which plugins were connected, and opening an older project leaves its plugins working the way they did before.</li>
+</ul>
+<p><strong>CHAIN GANG in other DAWs.</strong> CHAIN GANG is also a free download on cookaudio.app for FL Studio, Pro Tools and other VST3 hosts.</p>
+<h2 id="multiplayer-and-cook-sessions">Multiplayer and COOK Sessions</h2>
+<p>COOK has two ways to make music with other people, each on their own computer.</p>
+<h3 id="multiplayer-up-to-four-people-at-once">Multiplayer: up to four people at once</h3>
+<p>Multiplayer puts up to four people in the same session, all working at the same time.</p>
+<ol>
+<li>Click the <strong>controller icon</strong> at the top of the window and type your name.</li>
+<li><strong>HOST A ROOM</strong> creates a room and copies an invite. Send it privately to your friends.</li>
+<li>They paste the invite and press <strong>JOIN</strong>.</li>
+<li>Everyone adds and edits in the same session, and each person saves their own copy.</li>
+</ol>
+<p><strong>MULTIPLAYER MODE</strong> shows in blue pixel lettering while you are connected. A plugin that one player does not have shows greyed out for them.</p>
+<h3 id="cook-sessions-send-a-whole-project">COOK Sessions: send a whole project</h3>
+<p><strong>File &gt; COOK Sessions / collaborate...</strong> shares a project and its samples with one other producer over the internet, with no VPN or account.</p>
+<ol>
+<li>Both producers install the same COOK.</li>
+<li>The host opens the project, keeps <strong>Automatically transfer project and samples</strong> selected, and clicks <strong>Host + copy invite</strong>.</li>
+<li>The guest pastes the invite and joins. The audio downloads into a separate <em>COOK Shared Sessions</em> folder in Documents, with progress and a cancel button.</li>
+</ol>
+<p>Plugins and their sound libraries are not transferred; each person needs their own. Keep invites private, because they give access to the shared project.</p>
+<h2 id="import-open-save-and-export">Import, open, save and export</h2>
+<h3 id="bring-audio-in">Bring audio in</h3>
+<p>Press <strong>Ctrl+I</strong> (or <strong>IMPORT</strong>), or drag audio files from Windows onto a track. COOK asks once how the audio should land:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>KEEP OG TIMING</strong></td>
+<td>The audio plays at its own speed, exactly as recorded</td>
+</tr>
+<tr>
+<td><strong>SYNC TO BEAT</strong></td>
+<td>The audio is stretched to your project tempo</td>
+</tr>
+<tr>
+<td><strong>TRIM AUDIO</strong></td>
+<td>Silence at the start and end is trimmed off as it comes in</td>
+</tr>
+</tbody>
+</table>
+<p>KEEP OG TIMING and SYNC TO BEAT are a pair: one of them is always on. A sound dragged in from the Browser while BPM SYNC is lit arrives with SYNC TO BEAT already chosen. When you bring in several files at once, one choice covers them all.</p>
+<p><strong>File &gt; Import from URL...</strong> brings in the audio from a web link.</p>
+<h3 id="open-projects-from-other-daws">Open projects from other DAWs</h3>
+<p><strong>File &gt; Open project</strong> (Ctrl+O) opens COOK projects and portable ZIPs, and also converts projects from other programs:</p>
+<ul>
+<li><strong>FL Studio</strong> (.flp, or an FL Studio zip): clips in place, tempo, muted tracks, volumes, panning, effects, VST instruments and their settings, automation and as much else as can carry over. A zip carries its sounds, so it opens most completely.</li>
+<li><strong>Pro Tools</strong> (.ptx, .ptf, .pts): audio clips in their places, tempo, crossfades, gains and cuts.</li>
+</ul>
+<p>If some sounds cannot be found, COOK names them and offers to search a folder or a whole drive for files with the same names. Once it looks right, save it as a COOK project.</p>
+<h3 id="save-your-work">Save your work</h3>
+<ul>
+<li><strong>Ctrl+S</strong> saves the project. <strong>Ctrl+Shift+S</strong> saves it under a new name.</li>
+<li><strong>Shift+Z</strong> saves a <strong>portable ZIP</strong>: the project plus every sound it uses, so it opens on any computer. A saved ZIP counts as saved, so COOK will not nag you about unsaved changes when you close.</li>
+<li><strong>File &gt; Recent Sessions</strong> lists the last 20 projects you opened or saved. A project on an unplugged drive stays in the list; plug the drive back in to open it.</li>
+<li>Everything you change is saved with the project: chords, Sample Lab settings, plugin settings, WORDPLAY edits and the layout of your panels.</li>
+</ul>
+<h3 id="export-the-finished-song">Export the finished song</h3>
+<p>Open <strong>File &gt; Export audio / Smart Bounce...</strong>.</p>
+<ul>
+<li><strong>Export mix</strong> writes one file of the whole song, or of the selected pattern.</li>
+<li><strong>Smart Bounce</strong> writes one file per sound, all starting at the same moment, ready to mix somewhere else. Choose tracks plus sampler sounds, or individual clips plus sampler sounds.</li>
+</ul>
+<figure><a href="img/export.webp" target="_blank" rel="noopener"><img src="img/export.webp" width="418" height="516" loading="lazy" decoding="async" alt="The Export audio window with Export mix and Smart Bounce"></a><figcaption>The Export audio window with Export mix and Smart Bounce</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processing</td>
+<td>Wet (with effects) or Dry (effects bypassed)</td>
+</tr>
+<tr>
+<td>Mix source</td>
+<td>Song or Selected pattern</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>WAV, FLAC, MP3 (320 kbps) or MP4 audio (AAC 192 kbps)</td>
+</tr>
+<tr>
+<td>Sample rate</td>
+<td>48000 or 44100</td>
+</tr>
+<tr>
+<td>Bit depth (WAV, FLAC)</td>
+<td>24 or 16</td>
+</tr>
+<tr>
+<td>Ending</td>
+<td>Leave tail (reverb and delay ring out, up to 30 seconds) or Cut at end</td>
+</tr>
+</tbody>
+</table>
+<p><strong>File &gt; Cancel current export</strong> stops a long export.</p>
+<h2 id="make-it-yours">Make it yours</h2>
+<h3 id="theme-colours">Theme colours</h3>
+<p>COOK starts in its own blue. <strong>View &gt; Theme...</strong> opens a panel inside the COOK window where you can change:</p>
+<ul>
+<li>the <strong>Accent</strong>, which everything blue follows (buttons, text, knob values, panel borders);</li>
+<li>the playhead and its glow, MIDI notes, meters and scroll bars;</li>
+<li>the Sequencer's step dots and row lamps (different colours on alternating rows), and the lit bars that follow the playhead;</li>
+<li>panel colours, grid colours, gridlines and highlighted areas.</li>
+</ul>
+<p>Click a swatch and pick a colour; COOK follows as soon as you pause. <strong>Randomize colours</strong> rolls a matched palette, never a clash of random colours. <strong>Reset to COOK</strong> brings the original colours back.</p>
+<p>Track colours are set per track: right-click a track name and choose <strong>Rename / colour</strong>. Clips always wear their track's colour.</p>
+<h3 id="background-picture">Background picture</h3>
+<p>Close the panels and the space behind them shows. Right-click that empty background to choose a picture and how dark it sits behind everything. The background colour lives in the Theme panel.</p>
+<h3 id="your-workspace">Your workspace</h3>
+<ul>
+<li>Every panel can be docked, floated or minimised from its title bar, and resized by dragging the edges between panels.</li>
+<li>COOK remembers your layout with each project.</li>
+<li><strong>View &gt; Restore default workspace</strong> puts every panel back where it started.</li>
+<li>Save your favourite setup as a template and make it the <strong>Startup default</strong> (see <em>Settings and housekeeping</em>).</li>
+</ul>
+<h2 id="settings-and-housekeeping">Settings and housekeeping</h2>
+<h3 id="midi-keyboards-and-controllers">MIDI keyboards and controllers</h3>
+<ol>
+<li>Plug in your keyboard or pad controller and switch its input on in <strong>SETUP</strong>.</li>
+<li>Select an instrument's Sequencer row. Your keyboard now plays it, with pitch bend, mod wheel and sustain pedal.</li>
+<li><strong>Settings &gt; MIDI controllers / Learn transport and knobs</strong> ties your controller's Play, Stop and Record buttons and its knobs to COOK. Click Learn, then move the control.</li>
+</ol>
+<p>Some controllers, such as the Novation FLkey 37, have their transport buttons mapped already. Pads play AUTODRUM; use its Quick Learn to reassign pad notes.</p>
+<h3 id="autosave-and-recovery">Autosave and recovery</h3>
+<ul>
+<li><strong>Settings &gt; Autosave</strong> saves a backup copy every 1, 2, 5 or 10 minutes, or never.</li>
+<li><strong>File &gt; Recover latest autosave...</strong> brings back the last backup after a crash or a mistake.</li>
+<li><strong>File &gt; Browse recovery snapshots...</strong> lists older backups to choose from.</li>
+</ul>
+<h3 id="templates">Templates</h3>
+<ul>
+<li><strong>File &gt; Templates &gt; Save as template...</strong> keeps the current setup (tracks, instruments, effects, layout) as a starting point.</li>
+<li><strong>File &gt; Templates &gt; Import project as template...</strong> turns any saved project into a template.</li>
+<li><strong>File &gt; Templates &gt; Startup default</strong> picks the template COOK opens with every time, or an empty session.</li>
+<li><strong>File &gt; New empty session</strong> starts from nothing.</li>
+</ul>
+<h3 id="performance">Performance</h3>
+<ul>
+<li><strong>Settings &gt; Multi-core track processing</strong> spreads tracks across your processor's cores.</li>
+<li><strong>Settings &gt; Smart idle effect processing</strong> rests effects on tracks that are silent, to save power.</li>
+<li>If audio crackles, raise the buffer size in SETUP.</li>
+</ul>
+<h3 id="updates">Updates</h3>
+<p>When a newer COOK is out and you are online, a <strong>NEW UPDATE</strong> pill flashes inside COOK, and a reminder shows in the hint display now and then. Download the update from cookaudio.app, close COOK, and run the installer into the same folder. Your projects and settings stay as they are.</p>
+<h2 id="keyboard-and-mouse-shortcuts">Keyboard and mouse shortcuts</h2>
+<h3 id="keys">Keys</h3>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Space</td>
+<td>Play and stop</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Return to the beginning</td>
+</tr>
+<tr>
+<td>J</td>
+<td>Punch recording in and out</td>
+</tr>
+<tr>
+<td>G</td>
+<td>Grid lock on and off</td>
+</tr>
+<tr>
+<td>Left / Right arrows</td>
+<td>Nudge the selected clips</td>
+</tr>
+<tr>
+<td>Ctrl+Z / Ctrl+Y</td>
+<td>Undo / redo</td>
+</tr>
+<tr>
+<td>Ctrl+C / Ctrl+V</td>
+<td>Copy / paste at the playhead</td>
+</tr>
+<tr>
+<td>Ctrl+D</td>
+<td>Duplicate into the next empty bar</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Delete the selection or clip</td>
+</tr>
+<tr>
+<td>Shift+C</td>
+<td>Knife (cut tool)</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Back to the normal tool; closes the walkthrough</td>
+</tr>
+<tr>
+<td>Ctrl+T</td>
+<td>Typing piano: laptop keys play the selected row</td>
+</tr>
+<tr>
+<td>Shift+P</td>
+<td>Pattern pen, paint and off in turn</td>
+</tr>
+<tr>
+<td>Ctrl+B</td>
+<td>Duplicate notes to the right (Piano Roll)</td>
+</tr>
+<tr>
+<td>Shift+M</td>
+<td>Chop marker at the playhead (Sample Lab)</td>
+</tr>
+<tr>
+<td>Ctrl+I</td>
+<td>Import audio</td>
+</tr>
+<tr>
+<td>Ctrl+O</td>
+<td>Open project</td>
+</tr>
+<tr>
+<td>Ctrl+S / Ctrl+Shift+S</td>
+<td>Save / Save as</td>
+</tr>
+<tr>
+<td>Shift+Z</td>
+<td>Save portable ZIP</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mouse">Mouse</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hover</td>
+<td>The hint display explains the control</td>
+</tr>
+<tr>
+<td>Right-click</td>
+<td>Options for whatever is under the mouse</td>
+</tr>
+<tr>
+<td>Ctrl + drag a knob or fader</td>
+<td>Fine adjustment</td>
+</tr>
+<tr>
+<td>Double-click a knob or fader</td>
+<td>Reset to default</td>
+</tr>
+<tr>
+<td>Alt + drag</td>
+<td>Ignore the grid</td>
+</tr>
+<tr>
+<td>Top half / bottom half of a number display</td>
+<td>Up / down by one step</td>
+</tr>
+<tr>
+<td>Wheel over a scroll bar</td>
+<td>Zoom</td>
+</tr>
+<tr>
+<td>Drag either end of a scroll bar</td>
+<td>Zoom in or out</td>
+</tr>
+<tr>
+<td>Ctrl-click track headers</td>
+<td>Link tracks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typing piano layout.</strong> The Z row and the Q row play two octaves of white notes; the number row and punctuation keys play the black notes.</p>
+<h2 id="troubleshooting-and-help">Troubleshooting and help</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Try this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No sound</td>
+<td>Open <strong>SETUP</strong> and check the audio device and output. Check that <strong>OUT</strong> is up and nothing is muted</td>
+</tr>
+<tr>
+<td>Crackles or dropouts</td>
+<td>Raise the buffer size in SETUP. Turn on <strong>Multi-core track processing</strong> in Settings</td>
+</tr>
+<tr>
+<td>My voice comes back late</td>
+<td>Lower the buffer size in SETUP</td>
+</tr>
+<tr>
+<td>"In use by another program"</td>
+<td>Close the other program that holds the audio interface or MIDI device, then reopen SETUP</td>
+</tr>
+<tr>
+<td>A plugin is missing</td>
+<td>Effect slot or <strong>+ VST</strong> &gt; <strong>Scan / retry installed VST3 / VST2 plugins</strong>, wait, then open the list again</td>
+</tr>
+<tr>
+<td>Sounds missing in an opened project</td>
+<td>Let COOK search a folder or drive for them, or open the project's ZIP instead</td>
+</tr>
+<tr>
+<td>COOK closed unexpectedly</td>
+<td><strong>File &gt; Recover latest autosave...</strong></td>
+</tr>
+<tr>
+<td>Windows warns about an unknown publisher</td>
+<td>This beta is unsigned. Choose to run it anyway</td>
+</tr>
+<tr>
+<td>The walkthrough covers something</td>
+<td>Drag its card away, or press Escape</td>
+</tr>
+</tbody>
+</table>
+<h3 id="get-in-touch">Get in touch</h3>
+<p>COOK is built by one person, and it gets better because people say what they need.</p>
+<ul>
+<li>Report a bug or ask for a feature on the <a href="../feedback/">feedback page</a>. Include what you did, what you expected, what happened, and a screenshot if you can.</li>
+<li>Email <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#99;&#111;&#111;&#107;&#97;&#117;&#100;&#105;&#111;&#46;&#97;&#112;&#112;">&#115;&#117;&#112;&#112;&#111;&#114;&#116;&#64;&#99;&#111;&#111;&#107;&#97;&#117;&#100;&#105;&#111;&#46;&#97;&#112;&#112;</a>.</li>
+<li>Instagram: <a href="https://www.instagram.com/cookaudio/">@cookaudio</a> and <a href="https://www.instagram.com/whoingodsname/">@whoingodsname</a>.</li>
+</ul>
+<p>Good luck. Trust your ears, and make something only you would.</p>
+<p class="foot">COOK is made by <a href="https://www.instagram.com/whoingodsname/" rel="noopener">@whoingodsname</a> · <a href="https://www.instagram.com/cookaudio/" rel="noopener">@cookaudio</a> · <a href="../">cookaudio.app</a></p>
+</main>
+</div>
+<a class="totop" href="#top">Top ↑</a>
+<script>
+const links=[...document.querySelectorAll('aside a')],heads=links.map(a=>document.getElementById(a.hash.slice(1)));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});
+heads.forEach(h=>h&&io.observe(h));
+</script>
+</body>
+</html>
