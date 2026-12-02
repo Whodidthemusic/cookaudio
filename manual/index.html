@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>COOK Manual — COOK 20.1 Beta</title>
+<title>COOK Manual — COOK 20.2 Beta</title>
 <meta name="description" content="The official COOK manual: setup, every panel, recording, beats, mixing, exporting and shortcuts, with screenshots.">
 <link rel="icon" type="image/png" href="../assets/icon.png">
 <style>
@@ -43,12 +43,13 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <div class="wrap">
 <aside aria-label="Manual contents"><p>Contents</p><ol><li><a href="#welcome-to-cook">Welcome to COOK</a></li><li><a href="#install-and-first-setup">Install and first setup</a></li><li><a href="#a-tour-of-the-screen">A tour of the screen</a></li><li><a href="#browser-finding-sounds">Browser: finding sounds</a></li><li><a href="#arrangement-building-the-song">Arrangement: building the song</a></li><li><a href="#recording">Recording</a></li><li><a href="#sequencer-making-beats">Sequencer: making beats</a></li><li><a href="#piano-roll-melodies-and-bends">Piano Roll: melodies and bends</a></li><li><a href="#sample-lab-tune-stretch-and-chop">Sample Lab: tune, stretch and chop</a></li><li><a href="#clip-lab-and-stems">Clip Lab and stems</a></li><li><a href="#instruments-plugins-and-chords">Instruments, plugins and chords</a></li><li><a href="#mixer-and-effects">Mixer and effects</a></li><li><a href="#automation-making-things-move">Automation: making things move</a></li><li><a href="#chain-gang-wordplay-and-ara-plugins">CHAIN GANG, WORDPLAY and ARA plugins</a></li><li><a href="#multiplayer-and-cook-sessions">Multiplayer and COOK Sessions</a></li><li><a href="#import-open-save-and-export">Import, open, save and export</a></li><li><a href="#make-it-yours">Make it yours</a></li><li><a href="#settings-and-housekeeping">Settings and housekeeping</a></li><li><a href="#keyboard-and-mouse-shortcuts">Keyboard and mouse shortcuts</a></li><li><a href="#troubleshooting-and-help">Troubleshooting and help</a></li></ol></aside>
 <main id="top">
-<div class="hero"><p class="sub">Official manual</p><h1>COOK 20.1 Beta</h1></div>
+<div class="hero"><p class="sub">Official manual</p><h1>COOK 20.2 Beta</h1></div>
 
-<p>Updated December 1, 2026</p>
+<p>Updated December 2, 2026</p>
 <h2 id="welcome-to-cook">Welcome to COOK</h2>
 <p>COOK is a free digital audio workstation for Windows: a full studio for making beats, recording vocals, arranging songs and mixing them, with no subscription. You own it.</p>
 <p>It was built by a producer with more than thirty years of making records, so the good sound is there from the first click and the controls stay out of your way. You do not need to know music theory. You need ears, taste and something to say.</p>
+<p><strong>What COOK works with.</strong> VST3 and VST2 plugins (64-bit, and 32-bit through COOK's own bridge), ARA2 plugins such as Melodyne, ASIO and WASAPI audio interfaces, and projects from FL Studio and Pro Tools. <strong>Help &gt; About COOK</strong> lists it all.</p>
 <p><strong>How to use this manual</strong></p>
 <ul>
 <li>New to COOK? Read <em>Install and first setup</em> and <em>A tour of the screen</em>, then take the walkthrough that opens on first launch. Those three get you making music in minutes.</li>
@@ -72,6 +73,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <p><strong>Using an ASIO interface?</strong> Install the driver from the interface's maker first; it does not come with COOK. If another program is holding the interface or a MIDI device, COOK tells you so instead of failing silently.</p>
 <p><strong>The walkthrough again.</strong> It lives in <strong>Help &gt; Quick start walkthrough...</strong> whenever you want it. Drag its card out of the way if it covers something, and press Escape to close it.</p>
 <p><strong>Updating.</strong> When a newer COOK is out, a <strong>NEW UPDATE</strong> pill appears inside COOK (it only checks when you are online). Close COOK and run the new installer into the same folder. Your projects, presets and settings stay where they are.</p>
+<p><strong>This manual inside COOK.</strong> <strong>Help &gt; COOK Manual</strong> opens it. Whenever you are online, COOK fetches the newest version from cookaudio.app by itself, so the copy inside COOK matches this page, even when you are offline later.</p>
 <p><strong>Removing COOK.</strong> Use Windows Settings &gt; Apps, or <em>Uninstall COOK</em> in the Start menu. Only what the installer put there is removed; your own projects stay.</p>
 <h2 id="a-tour-of-the-screen">A tour of the screen</h2>
 <p>COOK is one window made of panels you can show, hide, dock and float. The toolbar across the top runs the whole session; the numbers below match the picture.</p>
@@ -174,10 +176,21 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <li><strong>Loop record</strong> (the circle) records over the highlighted range again and again, keeping every take. Right-click it for length, AUTOLOCK and MIDI quantize.</li>
 <li><strong>REC</strong> records the selected instrument into the Arrangement as MIDI or audio.</li>
 <li><strong>FOLLOW</strong> keeps the playhead on screen while the song plays.</li>
+<li><strong>Find track or clip</strong>, the search box on the Arrangement panel, jumps to a track or clip by name. Press Enter for the next match.</li>
 </ul>
 <h3 id="fades-and-crossfades">Fades and crossfades</h3>
 <p>Drag a top-corner flag inward to fade a clip in or out. Where two clips overlap on one track, COOK crossfades them automatically; drag the bottom of the join to make the crossfade longer.</p>
 <figure><a href="img/crossfade.webp" target="_blank" rel="noopener"><img src="img/crossfade.webp" width="700" height="154" loading="lazy" decoding="async" alt="Two overlapping clips crossfading on one track"></a><figcaption>Two overlapping clips crossfading on one track</figcaption></figure>
+
+<h3 id="tape-stop">Tape Stop</h3>
+<p>Tape Stop slows a part of the song down to a stop, or speeds it up from a standstill, like a turntable or tape machine losing power.</p>
+<ol>
+<li>Drag along the timeline ruler to highlight the part. Highlight across several stacked tracks to stop them together.</li>
+<li>Open <strong>Edit &gt; Tape Stop</strong>.</li>
+<li>Pick <strong>Slow down</strong> or <strong>Speed up</strong>, a <strong>curve</strong> (Tape, Vinyl, Power down or Linear), <strong>Darken</strong> and <strong>Wobble</strong>.</li>
+<li>Press <strong>PREVIEW</strong> to hear it before anything changes. Changing an option while it plays restarts it with the change.</li>
+<li>Press <strong>APPLY</strong>. The highlighted part of each track becomes a new clip named "(tape stop)", and the window closes. Ctrl+Z undoes it.</li>
+</ol>
 
 <h3 id="zoom-scroll-and-loop">Zoom, scroll and loop</h3>
 <ul>
@@ -389,7 +402,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <h2 id="instruments-plugins-and-chords">Instruments, plugins and chords</h2>
 <h3 id="add-an-instrument">Add an instrument</h3>
 <ol>
-<li>In the Sequencer, press <strong>+ VST</strong>. The instrument list is sorted into folders by maker, A to Z.</li>
+<li>In the Sequencer, press <strong>+ VST</strong>. The instrument list is sorted into folders by maker, A to Z. <strong>Find an instrument...</strong> at the top searches them all by name, maker or kind: type, then press Enter or double-click.</li>
 <li>Pick an instrument. It gets its own Sequencer row and its own mixer channel, and its window opens.</li>
 <li>Play it from your laptop keys straight away, or from a MIDI keyboard. <strong>KEYS</strong> in the window's header turns laptop-key playing off.</li>
 <li>Draw its notes in the Piano Roll, light its steps, or record what you play with <strong>REC</strong>.</li>
@@ -422,6 +435,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 </tr>
 </tbody>
 </table>
+<p><strong>Plugin window too small or too big?</strong> Open the gear page in the plugin's window. <strong>Zoom</strong> asks the plugin to draw bigger or smaller. A plugin that opens tiny on a high-resolution screen can be set to <strong>Size: enlarge (Windows)</strong>.</p>
 <h3 id="plugins-that-come-with-cook">Plugins that come with COOK</h3>
 <p>These are already inside COOK and appear in the lists without installing anything:</p>
 <table>
@@ -478,16 +492,17 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 </tr>
 </tbody>
 </table>
-<p><strong>Your own plugins.</strong> COOK finds VST3 plugins installed in the usual Windows folder when it scans. If one is missing, open an effect slot or <strong>+ VST</strong> and choose <strong>Scan / retry installed VST3 / VST2 plugins</strong>, wait for the scan to finish, then open the list again. <strong>Plugin folders / scan report</strong> adds an unusual install folder and lists any plugin that failed.</p>
+<p><strong>Your own plugins.</strong> COOK finds VST3 and VST2 plugins installed in the usual Windows folders when it scans. 64-bit VST2 plugins load directly; 32-bit ones run through COOK's own bridge. If one is missing, open an effect slot or <strong>+ VST</strong> and choose <strong>Scan / retry installed VST3 / VST2 plugins</strong>, wait for the scan to finish, then open the list again. <strong>Plugin folders / scan report</strong> adds an unusual install folder and lists any plugin that failed.</p>
 <h3 id="chords">Chords</h3>
 <p>Every instrument and sampler row has a chord page: the piano icon in its window opens it.</p>
 <ol>
 <li>Switch chords <strong>on</strong>. Every key now plays a whole chord; off, every key plays one note.</li>
-<li>Pick the <strong>key</strong>, <strong>major or minor</strong>, and a <strong>style</strong> (genre).</li>
+<li>Pick the <strong>key</strong>, <strong>major or minor</strong>, and a <strong>style</strong>: R&amp;B, Pop, Soul, Jazz, Gospel, Trap, Romance, EDM, Lo-fi, Afrobeats, Cinematic or Latin.</li>
 <li>Pads 1 to 4 are a progression in order; pads 5 to 7 are chords that go with it. The octave arrows reach seven more chords per octave from the same style.</li>
 <li>Roll the dice for a fresh set from this style, or from every style.</li>
 </ol>
 <p><strong>Feel controls.</strong> <strong>Offset</strong> spreads the notes of each chord up to 80 ms apart, like a strum; <strong>Humanize</strong> varies each note's velocity; <strong>Glide</strong> bends one chord into the next (the instrument needs MPE on); <strong>Legato</strong> glides only when you press the next chord before letting go, <strong>Porta</strong> always slides in.</p>
+<p><strong>PERFORM: arps and stabs.</strong> On the chord page, pick <strong>ARP</strong> (the chord you hold plays one note at a time, in time with the song) or <strong>STAB</strong> (the chord plays as quick rhythmic hits on every lit step). Choose a preset and hold a chord. Shape it with the steps, <strong>RATE</strong>, <strong>GATE</strong>, <strong>SWING</strong>, <strong>RANGE</strong> and <strong>ORDER</strong>. <strong>LATCH</strong> keeps it playing after you let go, and the dice rolls a fresh pattern.</p>
 <h3 id="autodrum">AUTODRUM</h3>
 <p>AUTODRUM spreads a folder of samples across your keys or pads, so one row plays a whole kit. Add it with <strong>+ VST</strong>, choose a sample folder, and play. It offers keyboard, 8-pad and 16-pad layouts, slot locks and a live shuffle. Right-click a Browser kit folder and choose <strong>Play folder in AUTODRUM</strong> to load a kit in one step. Cut groups make sounds stop each other, like open and closed hats.</p>
 <h2 id="mixer-and-effects">Mixer and effects</h2>
@@ -499,11 +514,11 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <li>Drag a fader to set the level. Hold <strong>Ctrl</strong> for fine moves; double-click to reset.</li>
 <li>Click a meter to switch between Peak, VU and a stereo waveform; right-click it for meter colours. Yellow is -12 dB, orange -3 dB, red is clipping.</li>
 <li>Meters drop the moment the audio stops, unless a reverb or delay is still ringing.</li>
-<li>Drag the scroll bar under the channels to reach more of them.</li>
+<li>Drag the scroll bar under the channels to reach more of them, or type a name in <strong>Find track</strong> at the top of the Mixer to jump to its channel.</li>
 </ul>
 <h3 id="effects">Effects</h3>
 <ol>
-<li>Click an empty effect slot to insert an effect: a Staples effect, a plugin that came with COOK, or one of your own.</li>
+<li>Click an empty effect slot to insert an effect: a Staples effect, a plugin that came with COOK, or one of your own. <strong>Find an effect...</strong> at the top of the list searches them all.</li>
 <li>Click a slot's name to open its window. Click its lamp to switch it on and off; <strong>Ctrl-click</strong> to hear only that effect.</li>
 <li>Each slot has a wet/dry knob. Right-click a slot to replace or remove the effect.</li>
 <li><strong>Save FX rack preset</strong> and <strong>Load FX rack preset</strong> (in the slot menu) keep a whole chain of effects to reuse.</li>
@@ -571,6 +586,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <h3 id="other-ara-plugins-melodyne-and-similar">Other ARA plugins (Melodyne and similar)</h3>
 <p>COOK hosts <strong>ARA2</strong> plugins. ARA lets a plugin see a track's clips directly instead of only hearing them play.</p>
 <ul>
+<li>Load the ARA plugin into an <strong>effect slot</strong> on the track that holds the clips (not as an instrument). It sees that track's clips straight away.</li>
 <li>ARA connects by itself; there is nothing to switch on.</li>
 <li>When you add an ARA plugin such as Melodyne to a track, it takes over that track's clip playback, the way those plugins expect.</li>
 <li>Each project remembers which plugins were connected, and opening an older project leaves its plugins working the way they did before.</li>
@@ -625,7 +641,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <h3 id="open-projects-from-other-daws">Open projects from other DAWs</h3>
 <p><strong>File &gt; Open project</strong> (Ctrl+O) opens COOK projects and portable ZIPs, and also converts projects from other programs:</p>
 <ul>
-<li><strong>FL Studio</strong> (.flp, or an FL Studio zip): clips in place, tempo, muted tracks, volumes, panning, effects, VST instruments and their settings, automation and as much else as can carry over. A zip carries its sounds, so it opens most completely.</li>
+<li><strong>FL Studio</strong> (.flp, or an FL Studio zip): clips in place, tempo, muted tracks, volumes, panning, effects, VST instruments and their settings (including VST3 instruments such as ZENOLOGY and Kontakt), each channel's root note, automation and as much else as can carry over. A zip carries its sounds, so it opens most completely.</li>
 <li><strong>Pro Tools</strong> (.ptx, .ptf, .pts): audio clips in their places, tempo, crossfades, gains and cuts.</li>
 </ul>
 <p>If some sounds cannot be found, COOK names them and offers to search a folder or a whole drive for files with the same names. Once it looks right, save it as a COOK project.</p>
@@ -637,40 +653,44 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <li>Everything you change is saved with the project: chords, Sample Lab settings, plugin settings, WORDPLAY edits and the layout of your panels.</li>
 </ul>
 <h3 id="export-the-finished-song">Export the finished song</h3>
-<p>Open <strong>File &gt; Export audio / Smart Bounce...</strong>.</p>
-<ul>
-<li><strong>Export mix</strong> writes one file of the whole song, or of the selected pattern.</li>
-<li><strong>Smart Bounce</strong> writes one file per sound, all starting at the same moment, ready to mix somewhere else. Choose tracks plus sampler sounds, or individual clips plus sampler sounds.</li>
-</ul>
-<figure><a href="img/export.webp" target="_blank" rel="noopener"><img src="img/export.webp" width="418" height="516" loading="lazy" decoding="async" alt="The Export audio window with Export mix and Smart Bounce"></a><figcaption>The Export audio window with Export mix and Smart Bounce</figcaption></figure>
+<p>Open <strong>File &gt; Export audio / Smart Bounce...</strong>. Each choice is a row of lamp buttons; the line at the bottom sums up what you will get, and COOK remembers your choices for next time.</p>
+<figure><a href="img/export.webp" target="_blank" rel="noopener"><img src="img/export.webp" width="692" height="632" loading="lazy" decoding="async" alt="The Export window with a row of lamp buttons for each choice"></a><figcaption>The Export window</figcaption></figure>
 
 <table>
 <thead>
 <tr>
-<th>Setting</th>
+<th>Row</th>
 <th>Choices</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Processing</td>
+<td>What</td>
+<td><strong>Mix</strong> (one file of the whole song) or <strong>Smart Bounce</strong> (one file per sound, all starting at the same moment, ready to mix somewhere else)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td>Song or the selected pattern</td>
+</tr>
+<tr>
+<td>Split (Smart Bounce)</td>
+<td>Tracks plus sampler sounds, or every clip plus sampler sounds</td>
+</tr>
+<tr>
+<td>Effects</td>
 <td>Wet (with effects) or Dry (effects bypassed)</td>
 </tr>
 <tr>
-<td>Mix source</td>
-<td>Song or Selected pattern</td>
-</tr>
-<tr>
 <td>Format</td>
-<td>WAV, FLAC, MP3 (320 kbps) or MP4 audio (AAC 192 kbps)</td>
+<td>WAV, FLAC, MP3 (320 kbps) or AAC (192 kbps)</td>
 </tr>
 <tr>
 <td>Sample rate</td>
-<td>48000 or 44100</td>
+<td>44.1, 48 or 96 kHz (MP3 and AAC stop at 48 kHz)</td>
 </tr>
 <tr>
-<td>Bit depth (WAV, FLAC)</td>
-<td>24 or 16</td>
+<td>Bit depth</td>
+<td>16, 24 or 32-bit float for WAV; FLAC up to 24-bit</td>
 </tr>
 <tr>
 <td>Ending</td>
@@ -706,6 +726,8 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <li>Select an instrument's Sequencer row. Your keyboard now plays it, with pitch bend, mod wheel and sustain pedal.</li>
 <li><strong>Settings &gt; MIDI controllers / Learn transport and knobs</strong> ties your controller's Play, Stop and Record buttons and its knobs to COOK. Click Learn, then move the control.</li>
 </ol>
+<p><strong>A bank of faders or knobs.</strong> Right-click a track name &gt; <strong>MIDI</strong> &gt; <strong>Lay a fader controller across the mixer from track ...</strong>, then move your controller's faders one at a time, left to right: each takes the next mixer track. Press Escape when done. <strong>Lay a row of knobs across the mixer</strong> does the same for pan.</p>
+<p><strong>Motor faders and lit knobs.</strong> With <strong>Send values back to controllers</strong> switched on in SETUP, motor faders, LED rings and ROTO-CONTROL knobs follow COOK's automation and the mixer.</p>
 <p>Some controllers, such as the Novation FLkey 37, have their transport buttons mapped already. Pads play AUTODRUM; use its Quick Learn to reassign pad notes.</p>
 <h3 id="autosave-and-recovery">Autosave and recovery</h3>
 <ul>
@@ -756,7 +778,15 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 </tr>
 <tr>
 <td>Left / Right arrows</td>
-<td>Nudge the selected clips</td>
+<td>Nudge the selected clips (in the Piano Roll: the selected notes, one grid step)</td>
+</tr>
+<tr>
+<td>Up / Down arrows</td>
+<td>Move the selected Piano Roll notes a semitone; in the graph editor, the note or value under the mouse</td>
+</tr>
+<tr>
+<td>Ctrl + Up / Down</td>
+<td>Move those notes an octave</td>
 </tr>
 <tr>
 <td>Ctrl+Z / Ctrl+Y</td>
@@ -892,6 +922,10 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <tr>
 <td>A plugin is missing</td>
 <td>Effect slot or <strong>+ VST</strong> &gt; <strong>Scan / retry installed VST3 / VST2 plugins</strong>, wait, then open the list again</td>
+</tr>
+<tr>
+<td>A plugin window is tiny</td>
+<td>Gear page in its window &gt; <strong>Size: enlarge (Windows)</strong>, or raise <strong>Zoom</strong></td>
 </tr>
 <tr>
 <td>Sounds missing in an opened project</td>
