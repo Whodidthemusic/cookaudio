@@ -576,7 +576,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <h3 id="wordplay-effects-on-words">WORDPLAY: effects on words</h3>
 <p>Click the <strong>microphone</strong> button to open WORDPLAY.</p>
 <ol>
-<li><strong>Click the vocal clip in the Arrangement.</strong> WORDPLAY loads it by itself; there is no capture button to press.</li>
+<li><strong>Click the vocal clip in the Arrangement.</strong> WORDPLAY loads it by itself; there is no capture button to press. This needs ARA switched on (the lightning lamp, see below) before CHAIN GANG is added; with ARA off, WORDPLAY captures the vocal as it plays instead.</li>
 <li>Press <strong>LYRICS</strong> to transcribe the words. The lyric engine runs on your computer, and <strong>EXPORT</strong> saves the lyrics to a text file.</li>
 <li>With <strong>FOLLOW ON</strong>, the lyrics follow the song as it plays, with the current word large.</li>
 <li>Click a word, or click the ruler at the top of the waveform, to move COOK's playhead there. Press <strong>Enter</strong> to start again from the top of the song.</li>
@@ -586,9 +586,10 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <h3 id="other-ara-plugins-melodyne-and-similar">Other ARA plugins (Melodyne and similar)</h3>
 <p>COOK hosts <strong>ARA2</strong> plugins. ARA lets a plugin see a track's clips directly instead of only hearing them play.</p>
 <ul>
-<li>Load the ARA plugin into an <strong>effect slot</strong> on the track that holds the clips (not as an instrument). It sees that track's clips straight away.</li>
-<li>ARA connects by itself; there is nothing to switch on.</li>
-<li>When you add an ARA plugin such as Melodyne to a track, it takes over that track's clip playback, the way those plugins expect.</li>
+<li><strong>ARA is off until you switch it on.</strong> Click the <strong>lightning lamp</strong> next to the controller icon at the top of the window; it lights up while ARA is on, and COOK remembers your choice. Off, every plugin runs as a normal live effect, so Auto-Tune tunes your voice live while you record.</li>
+<li>With ARA on, load the ARA plugin into an <strong>effect slot</strong> on the track that holds the clips (not as an instrument). It sees that track's clips straight away.</li>
+<li>An ARA plugin such as Melodyne, or Auto-Tune Pro in Graph mode, takes over that track's clip playback, the way those plugins expect. It is heard only while COOK plays; stopped or recording, the track is quiet or plays your live input.</li>
+<li>The lamp applies to plugins added after you switch it. A plugin already on a track keeps working the way it was loaded until you reload it or reopen the project.</li>
 <li>Each project remembers which plugins were connected, and opening an older project leaves its plugins working the way they did before.</li>
 </ul>
 <p><strong>CHAIN GANG in other DAWs.</strong> CHAIN GANG is also a free download on cookaudio.app for FL Studio, Pro Tools and other VST3 hosts.</p>
