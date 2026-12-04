@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>COOK Manual — COOK 20.3 Beta</title>
+<title>COOK Manual — COOK 20.4 Beta</title>
 <meta name="description" content="The official COOK manual: setup, every panel, recording, beats, mixing, exporting and shortcuts, with screenshots.">
 <link rel="icon" type="image/png" href="../assets/icon.png">
 <style>
@@ -43,9 +43,9 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <div class="wrap">
 <aside aria-label="Manual contents"><p>Contents</p><ol><li><a href="#welcome-to-cook">Welcome to COOK</a></li><li><a href="#install-and-first-setup">Install and first setup</a></li><li><a href="#a-tour-of-the-screen">A tour of the screen</a></li><li><a href="#browser-finding-sounds">Browser: finding sounds</a></li><li><a href="#arrangement-building-the-song">Arrangement: building the song</a></li><li><a href="#recording">Recording</a></li><li><a href="#sequencer-making-beats">Sequencer: making beats</a></li><li><a href="#piano-roll-melodies-and-bends">Piano Roll: melodies and bends</a></li><li><a href="#sample-lab-tune-stretch-and-chop">Sample Lab: tune, stretch and chop</a></li><li><a href="#clip-lab-and-stems">Clip Lab and stems</a></li><li><a href="#instruments-plugins-and-chords">Instruments, plugins and chords</a></li><li><a href="#mixer-and-effects">Mixer and effects</a></li><li><a href="#automation-making-things-move">Automation: making things move</a></li><li><a href="#chain-gang-wordplay-and-ara-plugins">CHAIN GANG, WORDPLAY and ARA plugins</a></li><li><a href="#multiplayer-and-cook-sessions">Multiplayer and COOK Sessions</a></li><li><a href="#import-open-save-and-export">Import, open, save and export</a></li><li><a href="#make-it-yours">Make it yours</a></li><li><a href="#settings-and-housekeeping">Settings and housekeeping</a></li><li><a href="#keyboard-and-mouse-shortcuts">Keyboard and mouse shortcuts</a></li><li><a href="#troubleshooting-and-help">Troubleshooting and help</a></li></ol></aside>
 <main id="top">
-<div class="hero"><p class="sub">Official manual</p><h1>COOK 20.3 Beta</h1></div>
+<div class="hero"><p class="sub">Official manual</p><h1>COOK 20.4 Beta</h1></div>
 
-<p>Updated December 3, 2026</p>
+<p>Updated December 4, 2026</p>
 <h2 id="welcome-to-cook">Welcome to COOK</h2>
 <p>COOK is a free digital audio workstation for Windows: a full studio for making beats, recording vocals, arranging songs and mixing them, with no subscription. You own it.</p>
 <p>It was built by a producer with more than thirty years of making records, so the good sound is there from the first click and the controls stay out of your way. You do not need to know music theory. You need ears, taste and something to say.</p>
@@ -109,6 +109,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <li>Use the preview's volume knob, and Play and Stop, to control what you hear. <strong>Auto</strong> plays each sound as you click it.</li>
 <li>Star a sound to pin it to your favorites.</li>
 </ol>
+<p><strong>Searching.</strong> Type in the search box at the top to find a sound by name in every saved folder and in COOK KITS, however deep it sits. Every word has to match the sound's name or a folder it sits in, so "trap kick" also finds a kick inside a Trap folder. Click a result to hear it, double-click or drag it to use it, and right-click to pin it or show it in Explorer. The down arrow moves into the results; <strong>Esc</strong> clears the search.</p>
 <p><strong>Adding your own folders</strong></p>
 <ul>
 <li>Drag a folder from Windows onto the Browser. It is saved as a shortcut and opens.</li>
@@ -231,9 +232,10 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <ol>
 <li>Drag a sound from the Browser onto an empty row, or press <strong>+ Sampler</strong> and pick a file.</li>
 <li>Click steps to light them. Click a lit step to turn it off.</li>
+<li>Hold a step and drag up or down to change its note, a semitone at a time, and hear it as you go. A step that plays a different note shows how far on its pad, such as +3 or -5.</li>
 <li>Press <strong>Space</strong> to hear it loop.</li>
 <li>Click a row's waveform to hear the sound. Double-click it to edit the sound (see <em>One-Shot Editor</em> below).</li>
-<li>When it grooves, place it in the song: the place button puts the pattern on the selected track at the playhead, the <strong>pen</strong> places it with a click, and <strong>paint</strong> drags out repeats.</li>
+<li>When it grooves, place it in the song: the place button puts the pattern on the selected track at the playhead, the <strong>pen</strong> places it with a click, and <strong>paint</strong> drags out repeats. A pattern plays at the volume and pan of the Arrangement track it sits on, so that track's fader and automation turn it up or down.</li>
 </ol>
 <h3 id="the-toolbar">The toolbar</h3>
 <table>
@@ -279,7 +281,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 </tbody>
 </table>
 <h3 id="graph-shape-every-step">GRAPH: shape every step</h3>
-<p>Press the bars icon and a lane opens under the rows. Drag across the bars to set each step. Right-drag draws a ramp, <strong>Alt</strong> resets a step, and <strong>Ctrl</strong> changes every active step at once. Drag the divider up for a taller graph.</p>
+<p>Press the bars icon and a lane opens under the rows. Drag across the bars to shape the steps that are there. In the <strong>Note</strong> view you can also click or drag on empty steps to draw notes at the pitch you click. Right-drag draws a ramp, <strong>Alt</strong> resets a step, and <strong>Ctrl</strong> changes every active step at once. Drag the divider up for a taller graph.</p>
 <figure><a href="img/graph.webp" target="_blank" rel="noopener"><img src="img/graph.webp" width="1366" height="654" loading="lazy" decoding="async" alt="GRAPH open under the Sequencer, showing a velocity bar for each step"></a><figcaption>GRAPH open under the Sequencer, showing a velocity bar for each step</figcaption></figure>
 
 <h3 id="rows">Rows</h3>
