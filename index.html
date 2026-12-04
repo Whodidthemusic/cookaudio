@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" type="image/png" href="./assets/icon.png">
   <link rel="preload" as="font" type="font/ttf" href="./assets/barlow-condensed-black.ttf" crossorigin>
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=203">
   <link rel="stylesheet" href="./live.css">
 </head>
 <body>
@@ -40,15 +40,25 @@
       </section>
       <img class="shot shot-full" src="./assets/shot-full.webp?v=20" srcset="./assets/shot-full-1000.webp?v=20 1000w, ./assets/shot-full.webp?v=20 2000w" sizes="(max-width:1720px) 92vw, 1560px" width="2000" height="1066" decoding="async" alt="The full COOK window: arrangement with audio and pattern tracks, the step sequencer, and the console mixer">
       <div class="cta">
-        <a class="download" id="download" href="https://downloads.cookaudio.app/COOK-20.2-Beta-Windows-x64-Full.exe">
+        <a class="download" id="download" href="https://downloads.cookaudio.app/COOK-20.3-Beta-Windows-x64-Full.exe">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>
           Download COOK for Windows
         </a>
         <p class="release-note download-count" id="download-count" hidden><strong>33</strong> downloads and counting</p>
         <p class="promo"><span class="beta">Early release</span> Pay what you want.</p>
-        <p class="release-note">20.2 Beta · Windows 10 and 11, 64-bit · 552 MB</p>
+        <p class="release-note">20.3 Beta · Windows 10 and 11, 64-bit · 552 MB</p>
         <p class="release-note">macOS version coming soon [Maybe]</p>
       </div>
+      <section class="what" id="what" aria-labelledby="what-title" tabindex="-1">
+        <h2 id="what-title">Every DAW. One roof.</h2>
+        <p class="what-intro">COOK is a superpowered DAW that packs the best features of the top DAWs under one roof. It's built for indie artists, home producers and songwriters, with one goal: to democratize music creation, so the only limit is your imagination.</p>
+        <div class="what-grid">
+          <div><h3>Your plugins</h3><p>VST3 and VST2 instruments and effects, plus ARA2 support for plugins like Melodyne that edit the audio right on the track.</p></div>
+          <div><h3>Your sessions</h3><p>Open projects from FL Studio, Pro Tools, Ableton Live and REAPER, and DAWproject files from Cubase, Studio One and Bitwig.</p></div>
+          <div><h3>Your sounds</h3><p>Drag in WAV, AIFF, FLAC, MP3 and OGG files at their own speed or synced to your tempo, or pull audio straight from a web link.</p></div>
+          <div><h3>Anywhere next</h3><p>Send a song to any studio in one go: stems, MIDI, AAF and DAWproject, ready for Pro Tools, Logic, Cubase, Studio One, Bitwig and more.</p></div>
+        </div>
+      </section>
       <section class="features" id="features" aria-label="COOK features" tabindex="-1">
         <article><h2>Produce <span class="icons"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M9 13v6M15 13v6"/><path d="M7.5 5h3v8h-3zM13.5 5h3v8h-3z" fill="currentColor"/></svg><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="10" rx="8" ry="3"/><path d="M4 10v6.5c0 1.7 3.6 3 8 3s8-1.3 8-3V10"/><path d="M3.5 3l6 4.5M20.5 3l-6 4.5"/></svg></span></h2><p>Make beats. Chop samples, sequence drums, generate chords, and bend notes.</p><div class="shots"><p class="live-cap">Sequencer</p><div class="live" id="seq" data-owner="seq">
       <div class="sq-bar">

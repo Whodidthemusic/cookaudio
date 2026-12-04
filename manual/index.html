@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>COOK Manual — COOK 20.2 Beta</title>
+<title>COOK Manual — COOK 20.3 Beta</title>
 <meta name="description" content="The official COOK manual: setup, every panel, recording, beats, mixing, exporting and shortcuts, with screenshots.">
 <link rel="icon" type="image/png" href="../assets/icon.png">
 <style>
@@ -43,9 +43,9 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <div class="wrap">
 <aside aria-label="Manual contents"><p>Contents</p><ol><li><a href="#welcome-to-cook">Welcome to COOK</a></li><li><a href="#install-and-first-setup">Install and first setup</a></li><li><a href="#a-tour-of-the-screen">A tour of the screen</a></li><li><a href="#browser-finding-sounds">Browser: finding sounds</a></li><li><a href="#arrangement-building-the-song">Arrangement: building the song</a></li><li><a href="#recording">Recording</a></li><li><a href="#sequencer-making-beats">Sequencer: making beats</a></li><li><a href="#piano-roll-melodies-and-bends">Piano Roll: melodies and bends</a></li><li><a href="#sample-lab-tune-stretch-and-chop">Sample Lab: tune, stretch and chop</a></li><li><a href="#clip-lab-and-stems">Clip Lab and stems</a></li><li><a href="#instruments-plugins-and-chords">Instruments, plugins and chords</a></li><li><a href="#mixer-and-effects">Mixer and effects</a></li><li><a href="#automation-making-things-move">Automation: making things move</a></li><li><a href="#chain-gang-wordplay-and-ara-plugins">CHAIN GANG, WORDPLAY and ARA plugins</a></li><li><a href="#multiplayer-and-cook-sessions">Multiplayer and COOK Sessions</a></li><li><a href="#import-open-save-and-export">Import, open, save and export</a></li><li><a href="#make-it-yours">Make it yours</a></li><li><a href="#settings-and-housekeeping">Settings and housekeeping</a></li><li><a href="#keyboard-and-mouse-shortcuts">Keyboard and mouse shortcuts</a></li><li><a href="#troubleshooting-and-help">Troubleshooting and help</a></li></ol></aside>
 <main id="top">
-<div class="hero"><p class="sub">Official manual</p><h1>COOK 20.2 Beta</h1></div>
+<div class="hero"><p class="sub">Official manual</p><h1>COOK 20.3 Beta</h1></div>
 
-<p>Updated December 2, 2026</p>
+<p>Updated December 3, 2026</p>
 <h2 id="welcome-to-cook">Welcome to COOK</h2>
 <p>COOK is a free digital audio workstation for Windows: a full studio for making beats, recording vocals, arranging songs and mixing them, with no subscription. You own it.</p>
 <p>It was built by a producer with more than thirty years of making records, so the good sound is there from the first click and the controls stay out of your way. You do not need to know music theory. You need ears, taste and something to say.</p>
@@ -643,7 +643,17 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <p><strong>File &gt; Open project</strong> (Ctrl+O) opens COOK projects and portable ZIPs, and also converts projects from other programs:</p>
 <ul>
 <li><strong>FL Studio</strong> (.flp, or an FL Studio zip): clips in place, tempo, muted tracks, volumes, panning, effects, VST instruments and their settings (including VST3 instruments such as ZENOLOGY and Kontakt), each channel's root note, automation and as much else as can carry over. A zip carries its sounds, so it opens most completely.</li>
-<li><strong>Pro Tools</strong> (.ptx, .ptf, .pts): audio clips in their places, tempo, crossfades, gains and cuts.</li>
+<li><strong>Pro Tools</strong> (.ptx, .ptf, .pts): audio clips in their places with their trims and fades, the tempo, stereo pairs and MIDI notes.</li>
+<li><strong>Ableton Live</strong> (.als): arrangement audio and MIDI clips in their places with trims, loops and clip gain, the tempo and its changes, the time signature, and each track's volume, pan and on/off.</li>
+<li><strong>REAPER</strong> (.rpp): audio and MIDI items in their places with trims, loops, fades and take volume (the active take), the tempo and its changes, the time signature, and each track's volume, pan and mute.</li>
+<li><strong>DAWproject</strong> (.dawproject), which Cubase 14, Studio One 6.5 and Bitwig Studio 5.0.9 or later can save: audio clips with trims and fades, MIDI notes, the tempo, the time signature, and each track's volume, pan and mute.</li>
+</ul>
+<p>Plug-ins and instruments from Pro Tools, Ableton, REAPER and DAWproject do not come across, so put your own on the tracks. After opening, COOK writes an <strong>Import report.txt</strong> beside the converted project that lists what came in and what did not.</p>
+<p>Some programs keep their projects in a format only they can read. COOK tells you what to do when you try to open one:</p>
+<ul>
+<li><strong>Cubase, Nuendo, Studio One, Bitwig</strong>: in that program choose <strong>File &gt; Export &gt; DAWproject</strong>, then open the .dawproject in COOK.</li>
+<li><strong>Logic</strong>: choose <strong>File &gt; Export &gt; All Tracks as Audio Files</strong> and drag the WAV files into COOK.</li>
+<li><strong>Anything else</strong>: export every track as a WAV from bar 1 and drag them all onto COOK's Arrangement at the start.</li>
 </ul>
 <p>If some sounds cannot be found, COOK names them and offers to search a folder or a whole drive for files with the same names. Once it looks right, save it as a COOK project.</p>
 <h3 id="save-your-work">Save your work</h3>
@@ -700,6 +710,50 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 </tbody>
 </table>
 <p><strong>File &gt; Cancel current export</strong> stops a long export.</p>
+<h3 id="send-a-song-to-another-daw">Send a song to another DAW</h3>
+<p><strong>File &gt; Export for mixing (stems, MIDI, AAF, DAWproject)...</strong> makes one folder with everything an engineer or another program needs:</p>
+<table>
+<thead>
+<tr>
+<th>In the folder</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stems</strong></td>
+<td>One WAV per track, each starting at bar 1, with the track's effects, volume, pan, fades and sends printed in. Master effects are left off.</td>
+</tr>
+<tr>
+<td><strong>Reference mix.wav</strong></td>
+<td>The whole song as it plays in COOK, master effects on</td>
+</tr>
+<tr>
+<td><strong>.aaf</strong></td>
+<td>The stems as one session, every track in place, for Pro Tools Studio or Ultimate, Logic, Nuendo and DaVinci Resolve</td>
+</tr>
+<tr>
+<td><strong>.dawproject</strong></td>
+<td>The stems and the MIDI parts as one session, for Cubase 14, Studio One 6.5 and Bitwig Studio 5.0.9 or later</td>
+</tr>
+<tr>
+<td><strong>tempo and MIDI.mid</strong></td>
+<td>The tempo map, the time signature and every MIDI part, one MIDI track per instrument. Sequencer steps are written as middle C.</td>
+</tr>
+<tr>
+<td>A text file</td>
+<td>The song's tempo, time signature, sample rate and length, and the steps for each DAW</td>
+</tr>
+</tbody>
+</table>
+<p>How to open it in the other program:</p>
+<ul>
+<li><strong>Pro Tools Studio or Ultimate</strong>: make a session at the package's sample rate, then <strong>File &gt; Import &gt; Session Data</strong> and pick the .aaf. Import the .mid file for the tempo map.</li>
+<li><strong>Pro Tools Intro</strong> (it cannot open AAF): make a session at the package's sample rate, <strong>File &gt; Import &gt; MIDI</strong> with "Import tempo map from MIDI file" ticked, then <strong>File &gt; Import &gt; Audio</strong> with every stem, as new tracks at Session Start.</li>
+<li><strong>Logic</strong>: <strong>File &gt; Import &gt; AAF</strong>. <strong>DaVinci Resolve</strong>: on the Fairlight page, <strong>File &gt; Import &gt; Timeline</strong>.</li>
+<li><strong>Cubase</strong>: <strong>File &gt; Import &gt; DAWproject</strong>. <strong>Studio One</strong> and <strong>Bitwig</strong>: open the .dawproject. The MIDI parts arrive without instruments, so pick one for each.</li>
+<li><strong>Ableton Live, FL Studio, REAPER and the rest</strong>: set the project to the same tempo, time signature and sample rate, drag in the .mid file for the tempo and MIDI parts, then drag all the stems in at bar 1.</li>
+</ul>
 <h2 id="make-it-yours">Make it yours</h2>
 <h3 id="theme-colours">Theme colours</h3>
 <p>COOK starts in its own blue. <strong>View &gt; Theme...</strong> opens a panel inside the COOK window where you can change:</p>
