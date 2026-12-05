@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#080808">
+  <title>COOK for Linux - beta test</title>
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <style>
+    @font-face{font-family:"Barlow Condensed";src:url("../assets/barlow-condensed-black.ttf") format("truetype");font-weight:900;font-display:swap}
+    :root{--bg:#080808;--ink:#f7f6f3;--muted:#c0bfbf;--line:#383837;--hot:#ffbd63}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    main{max-width:760px;margin:0 auto;padding:56px 22px 80px}
+    h1{font:900 clamp(48px,9vw,92px)/.9 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:0 0 10px}
+    h1 span{color:var(--hot)}
+    h2{font:900 30px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;margin:44px 0 12px;color:var(--hot)}
+    p,li{color:var(--muted)} strong{color:var(--ink)}
+    .lead{font-size:19px;color:var(--ink)}
+    .button{display:inline-block;margin:22px 0 8px;padding:16px 28px;background:var(--hot);color:#080808;font:900 26px/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;text-decoration:none;border-radius:4px}
+    .button:hover{filter:brightness(1.08)}
+    .small{font-size:14px;color:#8d8c89;word-break:break-all}
+    pre{background:#101010;border:1px solid var(--line);border-radius:4px;padding:14px 16px;overflow-x:auto;color:var(--ink);font:14px/1.5 ui-monospace,Consolas,monospace}
+    ul{padding-left:22px} li{margin:4px 0}
+    a{color:var(--hot)}
+    footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:#8d8c89}
+  </style>
+</head>
+<body>
+<main>
+  <h1>COOK for <span>Linux</span></h1>
+  <p class="lead">Beta test build, 20.5 Beta. Thank you for helping. The Windows version is the main one; your reports decide what gets fixed first on Linux.</p>
+  <a class="button" href="https://downloads.cookaudio.app/COOK-20.5-Beta-Linux-x86_64.AppImage">Download for Linux (47 MB)</a>
+  <p class="small">COOK-20.5-Beta-Linux-x86_64.AppImage<br>SHA-256: 2837ac2bcbdd4005b6c1b0993821bff8f1bd5187982043fb9198b3cfd7271709</p>
+
+  <h2>Start it</h2>
+  <pre>chmod +x COOK-20.5-Beta-Linux-x86_64.AppImage
+./COOK-20.5-Beta-Linux-x86_64.AppImage</pre>
+  <p>Or right-click the file, allow running it as a program in Properties, then double-click it.</p>
+  <p>If it says FUSE is missing, install it (<strong>Ubuntu 24.04 / Mint 22:</strong> <code>sudo apt install libfuse2t64</code>, <strong>Fedora:</strong> <code>sudo dnf install fuse-libs</code>) or start it with <code>--appimage-extract-and-run</code> at the end.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>64-bit (x86_64) Linux from 2024 or newer: Ubuntu 24.04, Linux Mint 22, Fedora 40, Debian 13, or newer.</li>
+    <li>Sound through ALSA or JACK. On PipeWire desktops pick JACK (with pipewire-jack) or ALSA in COOK's audio settings.</li>
+    <li>Linux VST3 plugins work (COOK looks in ~/.vst3, /usr/lib/vst3 and /usr/local/lib/vst3). Windows plugins can be used through <a href="https://github.com/robbert-vdh/yabridge">yabridge</a>.</li>
+    <li>COOK keeps its settings, logs and recovery files in ~/.config/CookDAW.</li>
+  </ul>
+
+  <h2>Not in this beta yet</h2>
+  <ul>
+    <li>The Cook Audio plugins that come with the Windows version (CHAIN GANG, GENESIS, NODES and the rest). COOK's own effects (EQ, compressor, delay, reverb, finishers) are all here.</li>
+    <li>Old VST2 plugins, and the bridge for 32-bit plugins.</li>
+    <li>Multiplayer rooms and internet sessions; no update notice.</li>
+    <li>Stem separation.</li>
+    <li>Import from a link, and Pro Tools session import.</li>
+    <li>Export to M4A. MP3 export needs the lame program (<code>sudo apt install lame</code>).</li>
+  </ul>
+
+  <h2>Report a problem</h2>
+  <p>Send it to whoever invited you to the beta, with:</p>
+  <ul>
+    <li>what you did, what you expected, and what happened (a screen recording helps a lot);</li>
+    <li>your distro and version, and your desktop (GNOME, KDE, ...);</li>
+    <li>your sound system (ALSA, JACK or PipeWire) and audio interface;</li>
+    <li>if COOK crashed: start it from a terminal, repeat the crash, and send what the terminal printed, plus the newest files in ~/.config/CookDAW.</li>
+  </ul>
+  <footer>Please don't share this page publicly while the Linux version is in beta. <a href="https://cookaudio.app/">cookaudio.app</a></footer>
+</main>
+</body>
+</html>
