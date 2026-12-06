@@ -27,7 +27,14 @@ async function getRelease(){
 let busy=false;
 control.then(async()=>{
  const active=await activeCache();
- if(active&&!new URLSearchParams(location.search).has('setup')){launch();return;}
+ if(active&&!new URLSearchParams(location.search).has('setup')){
+  const state=await caches.open('astraplay-install-state'),version=await state.match(new URL('kind',location.href));
+  const previous=version?await version.text():null;
+  if(previous==='private'){launch();return;}
+  const current=await Promise.race([getRelease().catch(()=>null),new Promise(ok=>setTimeout(()=>ok(null),1400))]);
+  if(!current||previous===current.public.indexHash){launch();return;}
+  const keep=document.createElement('button');keep.textContent='Open installed player';keep.onclick=launch;openButton.after(keep);
+ }
  const r=await getRelease();
  if(r.public)openButton.textContent='Download & open · '+Math.ceil(r.public.bytes/1048576)+' MB';
 }).catch(e=>statusLine.textContent=e.message);
@@ -56,6 +63,7 @@ async function prepare(load){
   }
   const state=await caches.open('astraplay-install-state'),activeURL=new URL('active',location.href);
   const previous=await state.match(activeURL);await state.put(activeURL,new Response(staging));staging=null;
+  await state.put(new URL('kind',location.href),new Response(expected===release.public.indexHash?expected:'private'));
   if(previous){const name=await previous.text();if(name.startsWith('astraplay-pack-'))await caches.delete(name);}
   navigator.storage?.persist?.().catch(()=>{});launch();
  }catch(e){if(staging)await caches.delete(staging);statusLine.textContent=e.name==='QuotaExceededError'?'Free up some space and try again.':e.message;}
