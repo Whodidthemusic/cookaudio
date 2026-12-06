@@ -6,7 +6,20 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent
 document.getElementById('install').onclick=async()=>{if(promptEvent)await promptEvent.prompt();promptEvent=null;document.getElementById('install').hidden=true;};
 async function ready(){
  if(!window.isSecureContext||!navigator.serviceWorker)throw Error('Open the HTTPS installer in Safari or Chrome.');
- await navigator.serviceWorker.register('sw.js',{scope:'./'});await navigator.serviceWorker.ready;
+ const reg=await navigator.serviceWorker.register('sw.js',{scope:'./'});
+ if(navigator.serviceWorker.controller&&navigator.onLine){
+  // On a cold launch, give a small in-place update time to take control before
+  // the new player document imports its audio modules.
+  const refresh=async()=>{
+   if(!reg.installing&&!reg.waiting)await reg.update();
+   const worker=reg.installing||reg.waiting;
+   if(worker&&!['activated','redundant'].includes(worker.state))await new Promise(ok=>{
+    worker.addEventListener('statechange',()=>{if(['activated','redundant'].includes(worker.state))ok();});
+   });
+  };
+  await Promise.race([refresh().catch(()=>{}),new Promise(ok=>setTimeout(ok,2500))]);
+ }
+ await navigator.serviceWorker.ready;
  if(!navigator.serviceWorker.controller)await new Promise(ok=>navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true}));
 }
 const control=ready();

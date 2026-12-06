@@ -1,7 +1,8 @@
 const root=new URL('.',self.location.href),player=new URL('player/',root).href;
-const shell='astraplay-installer-v3';
+const shell='astraplay-installer-v4';
+self.importScripts('ko-patch.js');
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- await (await caches.open(shell)).addAll(['./','install.js','release.json','manifest.webmanifest','three-license.txt','icon-180.png','icon-192.png','icon-512.png','audio/ko.wav'].map(p=>new URL(p,root).href));await self.skipWaiting();
+ await (await caches.open(shell)).addAll(['./','install.js','release.json','manifest.webmanifest','three-license.txt','icon-180.png','icon-192.png','icon-512.png','audio/ko.wav?mix=4','updates/ko-mix.js'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function privateAudio(event){
@@ -38,7 +39,8 @@ async function local(req){
  const bucket=await caches.open(await active.text()),url=new URL(req.url);url.search='';
  const hit=await bucket.match(url.href);
  if(!hit)return new Response('Available in the paired Wi-Fi player.',{status:404});
- return ranged(req,hit);
+ const adjusted=await knockoutPatch(url,hit,bucket);
+ return ranged(req,adjusted);
 }
 async function ranged(req,hit){
  const headers=new Headers(hit.headers);headers.set('Accept-Ranges','bytes');
@@ -55,7 +57,7 @@ self.addEventListener('fetch',e=>{
  if(u.pathname===root.pathname+'release.json'&&u.searchParams.has('online'))return;
  if(u.pathname===root.pathname+'audio/ko.wav'){
   e.respondWith((async()=>{
-   const hit=await (await caches.open(shell)).match(u.href);
+   const hit=await (await caches.open(shell)).match(new URL('audio/ko.wav?mix=4',root));
    if(!hit)return fetch(e.request);
    const blob=await hit.blob();
    return ranged(e.request,new Response(blob,{headers:{'Content-Type':'audio/wav','Content-Length':String(blob.size)}}));
