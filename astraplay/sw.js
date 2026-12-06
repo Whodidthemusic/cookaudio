@@ -1,7 +1,7 @@
 const root=new URL('.',self.location.href),player=new URL('player/',root).href;
-const shell='astraplay-installer-v2';
+const shell='astraplay-installer-v3';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- await (await caches.open(shell)).addAll(['./','install.js','release.json','manifest.webmanifest','three-license.txt','icon-180.png','icon-192.png','icon-512.png'].map(p=>new URL(p,root).href));await self.skipWaiting();
+ await (await caches.open(shell)).addAll(['./','install.js','release.json','manifest.webmanifest','three-license.txt','icon-180.png','icon-192.png','icon-512.png','audio/ko.wav'].map(p=>new URL(p,root).href));await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function privateAudio(event){
@@ -52,6 +52,15 @@ async function ranged(req,hit){
 }
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);if(!u.href.startsWith(root.href))return;
+ if(u.pathname===root.pathname+'release.json'&&u.searchParams.has('online'))return;
+ if(u.pathname===root.pathname+'audio/ko.wav'){
+  e.respondWith((async()=>{
+   const hit=await (await caches.open(shell)).match(u.href);
+   if(!hit)return fetch(e.request);
+   const blob=await hit.blob();
+   return ranged(e.request,new Response(blob,{headers:{'Content-Type':'audio/wav','Content-Length':String(blob.size)}}));
+  })());return;
+ }
  if(u.href.startsWith(player+'local-visual/')){e.respondWith(ownVisual(e.request));return;}
  if(u.href.startsWith(player+'local-audio/')){e.respondWith(privateAudio(e));return;}
  if(u.href.startsWith(player)){e.respondWith(local(e.request));return;}

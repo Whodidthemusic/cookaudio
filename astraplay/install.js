@@ -21,19 +21,25 @@ async function activeCache(){
  return (await (await caches.open(name)).match(new URL('player/v2/index.html',location.href)))?name:null;
 }
 const openButton=document.querySelector('#open');
-async function getRelease(){
- const r=await fetch('release.json',{cache:'no-store'});if(!r.ok)throw Error('Could not load this release. Try again online.');return r.json();
+async function getRelease(onlineOnly=false){
+ const r=await fetch(onlineOnly?'release.json?online=1':'release.json',{cache:'no-store'});if(!r.ok)throw Error('Could not load this release. Try again online.');return r.json();
 }
 let busy=false;
 control.then(async()=>{
  const active=await activeCache();
  if(active&&!new URLSearchParams(location.search).has('setup')){
-  const state=await caches.open('astraplay-install-state'),version=await state.match(new URL('kind',location.href));
+  const state=await caches.open('astraplay-install-state'),installed=await caches.open(active);
+  const version=await installed.match(new URL('pack-version',location.href))||await state.match(new URL('kind',location.href));
   const previous=version?await version.text():null;
-  if(previous==='private'){launch();return;}
-  const current=await Promise.race([getRelease().catch(()=>null),new Promise(ok=>setTimeout(()=>ok(null),1400))]);
-  if(!current||previous===current.public.indexHash){launch();return;}
+  if(!navigator.onLine){launch();return;}
+  const current=await Promise.race([getRelease(true).catch(()=>null),new Promise(ok=>setTimeout(()=>ok(null),1600))]);
+  if(!current||previous===current.public.indexHash||previous==='private-'+current.indexHash){launch();return;}
   const keep=document.createElement('button');keep.textContent='Open installed player';keep.onclick=launch;openButton.after(keep);
+  if(previous==='private'||previous?.startsWith('private-')){
+   document.querySelector('details').open=true;openButton.hidden=true;
+   statusLine.textContent='A private player update is ready. Download the latest pack from your computer’s Wi-Fi QR, then choose it here.';
+   return;
+  }
  }
  const r=await getRelease();
  if(r.public)openButton.textContent='Download & open · '+Math.ceil(r.public.bytes/1048576)+' MB';
@@ -62,8 +68,10 @@ async function prepare(load){
     offset+=e.bytes;progress.value=offset;statusLine.textContent='Installing eyeOS · '+Math.round(offset/file.size*100)+'%';
   }
   const state=await caches.open('astraplay-install-state'),activeURL=new URL('active',location.href);
+  const kind=expected===release.public.indexHash?expected:'private-'+expected;
+  await bucket.put(new URL('pack-version',location.href),new Response(kind));
   const previous=await state.match(activeURL);await state.put(activeURL,new Response(staging));staging=null;
-  await state.put(new URL('kind',location.href),new Response(expected===release.public.indexHash?expected:'private'));
+  await state.put(new URL('kind',location.href),new Response(kind));
   if(previous){const name=await previous.text();if(name.startsWith('astraplay-pack-'))await caches.delete(name);}
   navigator.storage?.persist?.().catch(()=>{});launch();
  }catch(e){if(staging)await caches.delete(staging);statusLine.textContent=e.name==='QuotaExceededError'?'Free up some space and try again.':e.message;}
