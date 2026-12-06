@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>COOK Manual — COOK 20.5 Beta</title>
+<title>COOK Manual — COOK 20.6 Beta</title>
 <meta name="description" content="The official COOK manual: setup, every panel, recording, beats, mixing, exporting and shortcuts, with screenshots.">
 <link rel="icon" type="image/png" href="../assets/icon.png">
 <style>
@@ -43,7 +43,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <div class="wrap">
 <aside aria-label="Manual contents"><p>Contents</p><ol><li><a href="#welcome-to-cook">Welcome to COOK</a></li><li><a href="#install-and-first-setup">Install and first setup</a></li><li><a href="#a-tour-of-the-screen">A tour of the screen</a></li><li><a href="#browser-finding-sounds">Browser: finding sounds</a></li><li><a href="#arrangement-building-the-song">Arrangement: building the song</a></li><li><a href="#recording">Recording</a></li><li><a href="#sequencer-making-beats">Sequencer: making beats</a></li><li><a href="#piano-roll-melodies-and-bends">Piano Roll: melodies and bends</a></li><li><a href="#sample-lab-tune-stretch-and-chop">Sample Lab: tune, stretch and chop</a></li><li><a href="#clip-lab-and-stems">Clip Lab and stems</a></li><li><a href="#instruments-plugins-and-chords">Instruments, plugins and chords</a></li><li><a href="#mixer-and-effects">Mixer and effects</a></li><li><a href="#automation-making-things-move">Automation: making things move</a></li><li><a href="#chain-gang-wordplay-and-ara-plugins">CHAIN GANG, WORDPLAY and ARA plugins</a></li><li><a href="#multiplayer-and-cook-sessions">Multiplayer and COOK Sessions</a></li><li><a href="#import-open-save-and-export">Import, open, save and export</a></li><li><a href="#make-it-yours">Make it yours</a></li><li><a href="#settings-and-housekeeping">Settings and housekeeping</a></li><li><a href="#keyboard-and-mouse-shortcuts">Keyboard and mouse shortcuts</a></li><li><a href="#troubleshooting-and-help">Troubleshooting and help</a></li></ol></aside>
 <main id="top">
-<div class="hero"><p class="sub">Official manual</p><h1>COOK 20.5 Beta</h1></div>
+<div class="hero"><p class="sub">Official manual</p><h1>COOK 20.6 Beta</h1></div>
 
 <p>Updated December 4, 2026</p>
 <h2 id="welcome-to-cook">Welcome to COOK</h2>
@@ -505,6 +505,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 </ol>
 <p><strong>Feel controls.</strong> <strong>Offset</strong> spreads the notes of each chord up to 80 ms apart, like a strum; <strong>Humanize</strong> varies each note's velocity; <strong>Glide</strong> bends one chord into the next (the instrument needs MPE on); <strong>Legato</strong> glides only when you press the next chord before letting go, <strong>Porta</strong> always slides in.</p>
 <p><strong>PERFORM: arps and stabs.</strong> On the chord page, pick <strong>ARP</strong> (the chord you hold plays one note at a time, in time with the song) or <strong>STAB</strong> (the chord plays as quick rhythmic hits on every lit step). Choose a preset and hold a chord. Shape it with the steps, <strong>RATE</strong>, <strong>GATE</strong>, <strong>SWING</strong>, <strong>RANGE</strong> and <strong>ORDER</strong>. <strong>LATCH</strong> keeps it playing after you let go, and the dice rolls a fresh pattern.</p>
+<p><strong>ATTACK</strong> and <strong>RELEASE</strong> beside them turn the instrument plugin's own volume envelope from here: raise RELEASE and a short GATE ends each hit with a soft tail instead of a hard cut. COOK finds the plugin's amp envelope by name; when a plugin has none (or the row plays samples, whose attack and release are in Sample Lab) the knobs stay dark. With GATE at 100% or more, a note struck again is let go a moment before the new hit, so it never clicks.</p>
 <h3 id="autodrum">AUTODRUM</h3>
 <p>AUTODRUM spreads a folder of samples across your keys or pads, so one row plays a whole kit. Add it with <strong>+ VST</strong>, choose a sample folder, and play. It offers keyboard, 8-pad and 16-pad layouts, slot locks and a live shuffle. Right-click a Browser kit folder and choose <strong>Play folder in AUTODRUM</strong> to load a kit in one step. Cut groups make sounds stop each other, like open and closed hats.</p>
 <h2 id="mixer-and-effects">Mixer and effects</h2>
@@ -759,6 +760,8 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <h2 id="make-it-yours">Make it yours</h2>
 <h3 id="skins">Skins</h3>
 <p><strong>View &gt; Skin</strong> chooses how COOK looks. <strong>Studio</strong> is COOK's own dark look. <strong>Classic</strong> is a cream, black-outlined look with pixel type, square buttons and the pixel flame in the menu bar. The new skin shows the next time COOK opens; your projects, layout and sounds are not changed. Theme colours work in both skins.</p>
+<h3 id="pointer">Pointer</h3>
+<p>COOK draws its own mouse pointer: smooth in Studio, pixel art in Classic. <strong>View &gt; Pointer</strong> picks its size (<strong>Large</strong> to start with, <strong>Extra large</strong> or <strong>Normal size</strong>), its <strong>colour</strong> and its <strong>outline colour</strong>; <strong>Colours as drawn</strong> goes back to white with a dark outline, and <strong>System pointer</strong> brings back your computer's own. To draw your own, put a PNG with the same name as one of COOK's (such as <code>studio_arrow.png</code>) in a <code>Cursors</code> folder inside COOK's settings folder.</p>
 <h3 id="theme-colours">Theme colours</h3>
 <p>COOK starts in its own blue. <strong>View &gt; Theme...</strong> opens a panel inside the COOK window where you can change:</p>
 <ul>
@@ -767,7 +770,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <li>the Sequencer's step dots and row lamps (different colours on alternating rows), and the lit bars that follow the playhead;</li>
 <li>panel colours, grid colours, gridlines and highlighted areas.</li>
 </ul>
-<p>Click a swatch and pick a colour; COOK follows as soon as you pause. <strong>Randomize colours</strong> rolls a matched palette, never a clash of random colours. <strong>Reset to COOK</strong> brings the original colours back.</p>
+<p>Click a swatch and pick a colour; COOK follows as soon as you pause. <strong>Randomize colours</strong> rolls a matched palette for everything here, waveforms, piano keys and background included, never a clash of random colours (panels stay dark in Studio and light in Classic, so text always reads). <strong>Reset to COOK</strong> brings the original colours back.</p>
 <p>Track colours are set per track: right-click a track name and choose <strong>Rename / colour</strong>. Clips always wear their track's colour.</p>
 <h3 id="background-picture">Background picture</h3>
 <p>Close the panels and the space behind them shows. Right-click that empty background to choose a picture and how dark it sits behind everything. The background colour lives in the Theme panel.</p>
