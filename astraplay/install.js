@@ -46,7 +46,7 @@ control.then(async()=>{
   const previous=version?await version.text():null;
   if(!navigator.onLine){launch();return;}
   const current=await Promise.race([getRelease(true).catch(()=>null),new Promise(ok=>setTimeout(()=>ok(null),1600))]);
-  if(!current||previous===current.public.indexHash||previous==='private-'+current.indexHash){launch();return;}
+  if(!current||previous===current.public.indexHash||[current.indexHash,...(current.compatiblePrivate||[])].some(hash=>previous==='private-'+hash)){launch();return;}
   const keep=document.createElement('button');keep.textContent='Open installed player';keep.onclick=launch;openButton.after(keep);
   if(previous==='private'||previous?.startsWith('private-')){
    document.querySelector('details').open=true;openButton.hidden=true;
@@ -69,7 +69,7 @@ async function prepare(load){
   if(size<1||size>2097152)throw Error('Incomplete pack header.');
   const raw=await file.slice(16,16+size).arrayBuffer();
   const digest=await hash(raw);
-  if(digest!==expected)throw Error('This pack belongs to another release. Download the current pack from your computer.');
+  if(!(Array.isArray(expected)?expected.includes(digest):digest===expected))throw Error('This pack belongs to another release. Download the current pack from your computer.');
   const entries=JSON.parse(decoder.decode(raw));let offset=16+size;
   if(entries.reduce((total,e)=>total+e.bytes,offset)!==file.size)throw Error('The file is incomplete. Download it again.');
   staging='astraplay-pack-'+crypto.randomUUID();const bucket=await caches.open(staging);progress.max=file.size;
@@ -81,7 +81,7 @@ async function prepare(load){
     offset+=e.bytes;progress.value=offset;statusLine.textContent='Installing eyeOS · '+Math.round(offset/file.size*100)+'%';
   }
   const state=await caches.open('astraplay-install-state'),activeURL=new URL('active',location.href);
-  const kind=expected===release.public.indexHash?expected:'private-'+expected;
+  const kind=Array.isArray(expected)?'private-'+digest:digest;
   await bucket.put(new URL('pack-version',location.href),new Response(kind));
   const previous=await state.match(activeURL);await state.put(activeURL,new Response(staging));staging=null;
   await state.put(new URL('kind',location.href),new Response(kind));
@@ -90,7 +90,7 @@ async function prepare(load){
  }catch(e){if(staging)await caches.delete(staging);statusLine.textContent=e.name==='QuotaExceededError'?'Free up some space and try again.':e.message;}
  finally{busy=false;pick.disabled=false;openButton.disabled=false;pick.value='';progress.hidden=true;}
 }
-pick.onchange=()=>{const file=pick.files[0];if(file)prepare(async r=>({file,expected:r.indexHash}));};
+pick.onchange=()=>{const file=pick.files[0];if(file)prepare(async r=>({file,expected:[r.indexHash,...(r.compatiblePrivate||[])]}));};
 openButton.onclick=()=>prepare(async release=>{
  const info=release.public,parts=[];let loaded=0;progress.max=info.bytes;statusLine.textContent='Downloading player and visuals…';
  for(const part of info.parts){

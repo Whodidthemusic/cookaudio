@@ -1,6 +1,6 @@
 const root=new URL('.',self.location.href),player=new URL('player/',root).href;
-const shell='astraplay-installer-v4';
-self.importScripts('ko-patch.js');
+const shell='astraplay-installer-v5';
+self.importScripts('ko-patch.js','dolphin-code.js','dolphin-patch.js');
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  await (await caches.open(shell)).addAll(['./','install.js','release.json','manifest.webmanifest','three-license.txt','icon-180.png','icon-192.png','icon-512.png','audio/ko.wav?mix=4','updates/ko-mix.js'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await self.skipWaiting();
 })()));
@@ -33,11 +33,13 @@ async function ownVisual(req){
   return ranged(req,new Response(bytes,{headers:{'Content-Type':type,'Content-Length':String(bytes.byteLength)}}));
  }finally{db.close();}
 }
-async function local(req){
+async function local(req,publicMovie){
  const state=await caches.open('astraplay-install-state'),active=await state.match(new URL('active',root));
- if(!active)return req.mode==='navigate'?Response.redirect(root.href):new Response(null,{status:404});
- const bucket=await caches.open(await active.text()),url=new URL(req.url);url.search='';
- const hit=await bucket.match(url.href);
+ if(!active)return publicMovie?fetch(req):req.mode==='navigate'?Response.redirect(root.href):new Response(null,{status:404});
+ const bucket=await caches.open(await active.text()),url=new URL(publicMovie||req.url);url.search='';
+ let hit=await bucket.match(url.href);
+ if(publicMovie)return hit?ranged(req,hit):fetch(req);
+ hit=await dolphinPatch(url,hit,bucket);
  if(!hit)return new Response('Available in the paired Wi-Fi player.',{status:404});
  const adjusted=await knockoutPatch(url,hit,bucket);
  return ranged(req,adjusted);
@@ -55,6 +57,8 @@ async function ranged(req,hit){
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);if(!u.href.startsWith(root.href))return;
  if(u.pathname===root.pathname+'release.json'&&u.searchParams.has('online'))return;
+ const movie=u.pathname.slice(root.pathname.length).match(/^media\/crying-dolphin\/(0[1-6]\.mp4)$/);
+ if(movie){e.respondWith(local(e.request,player+'assets/crying-dolphin/'+movie[1]));return;}
  if(u.pathname===root.pathname+'audio/ko.wav'){
   e.respondWith((async()=>{
    const hit=await (await caches.open(shell)).match(new URL('audio/ko.wav?mix=4',root));
