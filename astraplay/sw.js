@@ -1,0 +1,47 @@
+const root=new URL('.',self.location.href),player=new URL('player/',root).href;
+const shell='astraplay-installer-v1';
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ await (await caches.open(shell)).addAll(['./','install.js','release.json','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'].map(p=>new URL(p,root).href));await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+async function privateAudio(event){
+ const request=event.request;
+ const windows=await self.clients.matchAll({type:'window'});
+ for(const client of windows.filter(c=>c.url.startsWith(player)).sort((a,b)=>Number(b.id===event.clientId)-Number(a.id===event.clientId))){
+  const port=new MessageChannel();
+  const blob=await new Promise(ok=>{
+   const timer=setTimeout(()=>{port.port1.close();ok(null);},1500);
+   port.port1.onmessage=({data})=>{clearTimeout(timer);port.port1.close();ok(data);};
+   client.postMessage({action:'read-private-track',path:request.url},[port.port2]);
+  });
+  if(blob instanceof Blob)return ranged(request,new Response(blob,{headers:{'Content-Type':blob.type||'application/octet-stream','Content-Length':String(blob.size)}}));
+ }
+ return new Response(null,{status:404});
+}
+async function local(req){
+ const state=await caches.open('astraplay-install-state'),active=await state.match(new URL('active',root));
+ if(!active)return req.mode==='navigate'?Response.redirect(root.href):new Response(null,{status:404});
+ const bucket=await caches.open(await active.text()),url=new URL(req.url);url.search='';
+ const hit=await bucket.match(url.href);
+ if(!hit)return new Response('Available in the paired Wi-Fi player.',{status:404});
+ return ranged(req,hit);
+}
+async function ranged(req,hit){
+ const headers=new Headers(hit.headers);headers.set('Accept-Ranges','bytes');
+ const range=req.headers.get('Range');if(!range)return req.method==='HEAD'?new Response(null,{headers}):hit;
+ const size=Number(headers.get('Content-Length')),m=/^bytes=(\d*)-(\d*)$/.exec(range);
+ if(!m||!size||(!m[1]&&!m[2]))return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+ const start=m[1]?Number(m[1]):Math.max(0,size-Number(m[2])),end=m[1]&&m[2]?Math.min(Number(m[2]),size-1):size-1;
+ if(start>end||start>=size)return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+ headers.set('Content-Range','bytes '+start+'-'+end+'/'+size);headers.set('Content-Length',end-start+1);
+ return new Response(req.method==='HEAD'?null:(await hit.blob()).slice(start,end+1),{status:206,headers});
+}
+self.addEventListener('fetch',e=>{
+ const u=new URL(e.request.url);if(!u.href.startsWith(root.href))return;
+ if(u.href.startsWith(player+'local-audio/')){e.respondWith(privateAudio(e));return;}
+ if(u.href.startsWith(player)){e.respondWith(local(e.request));return;}
+ if(e.request.method==='GET')e.respondWith((async()=>{
+  try{const r=await fetch(e.request);if(r.ok)return r;}catch{}
+  return (await (await caches.open(shell)).match(e.request,{ignoreSearch:true}))||new Response(null,{status:404});
+ })());
+});
