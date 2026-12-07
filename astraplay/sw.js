@@ -1,9 +1,9 @@
 const root=new URL('.',self.location.href),player=new URL('player/',root).href;
-const shell='astraplay-installer-v6';
+const shell='astraplay-installer-v6.1';
 const presetName=url=>['crying-dolphin','manny-dolphin'].includes(url.searchParams.get('preset'))?url.searchParams.get('preset'):null;
 self.importScripts('ko-patch.js','dolphin-code.js','dolphin-patch.js','preset-code.js');
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- await (await caches.open(shell)).addAll(['./','install.js?release=site-presets','release.json','manifest.webmanifest','preset.webmanifest','three-license.txt','icon-180.png','icon-192.png','icon-512.png','audio/ko.wav?mix=4','updates/ko-mix.js'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await self.skipWaiting();
+ await (await caches.open(shell)).addAll(['./','install.js?release=site-presets-offline','release.json','manifest.webmanifest','preset.webmanifest','three-license.txt','icon-180.png','icon-192.png','icon-512.png','audio/ko.wav?mix=4','updates/ko-mix.js'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function privateAudio(event){

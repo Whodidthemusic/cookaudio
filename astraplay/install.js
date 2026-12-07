@@ -15,8 +15,16 @@ document.getElementById('install').onclick=async()=>{if(promptEvent)await prompt
 async function ready(){
  if(!window.isSecureContext||!navigator.serviceWorker)throw Error('Open the HTTPS installer in Safari or Chrome.');
  const workerURL=new URL('sw.js?release=site-presets',location.href).href;
- const reg=await navigator.serviceWorker.register(workerURL,{scope:'./',updateViaCache:'none'});
- if(preset&&navigator.onLine&&navigator.serviceWorker.controller?.scriptURL!==workerURL){
+ const registration=await navigator.serviceWorker.getRegistration(location.href);
+ const previous=registration?.scope===new URL('./',location.href).href?registration:null;
+ let reg=previous,updateOnline=false;
+ if(navigator.onLine||!previous?.active){
+  try{
+   reg=await navigator.serviceWorker.register(workerURL,{scope:'./',updateViaCache:'none'});
+   updateOnline=true;
+  }catch(error){if(!previous?.active)throw error;}
+ }
+ if(preset&&updateOnline&&navigator.serviceWorker.controller?.scriptURL!==workerURL){
   statusLine.textContent='Preparing the Crying Dolphin preset…';
   await new Promise((ok,no)=>{
    const worker=navigator.serviceWorker;
@@ -27,7 +35,7 @@ async function ready(){
   });
   statusLine.textContent='';
  }
- if(navigator.serviceWorker.controller&&navigator.onLine){
+ if(navigator.serviceWorker.controller&&updateOnline){
   // On a cold launch, give a small in-place update time to take control before
   // the new player document imports its audio modules.
   const refresh=async()=>{
