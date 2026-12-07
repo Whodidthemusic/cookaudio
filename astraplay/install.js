@@ -1,4 +1,12 @@
 const pick=document.getElementById('pack'),statusLine=document.getElementById('status'),progress=document.getElementById('progress');
+const requestedPreset=new URLSearchParams(location.search).get('preset');
+const preset=['manny-dolphin','crying-dolphin'].includes(requestedPreset)?requestedPreset:null;
+if(preset){
+ document.querySelector('link[rel=manifest]').href='preset.webmanifest';
+ document.getElementById('preset-link')?.setAttribute('hidden','');
+ const description=document.getElementById('description');
+ if(description)description.textContent='Dark v2 · Crying Dolphin. Play the six-clip visual to your music.';
+}
 const standalone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
 if(standalone)document.getElementById('install-tip').hidden=true;
 let promptEvent;
@@ -6,7 +14,19 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent
 document.getElementById('install').onclick=async()=>{if(promptEvent)await promptEvent.prompt();promptEvent=null;document.getElementById('install').hidden=true;};
 async function ready(){
  if(!window.isSecureContext||!navigator.serviceWorker)throw Error('Open the HTTPS installer in Safari or Chrome.');
- const reg=await navigator.serviceWorker.register('sw.js',{scope:'./'});
+ const workerURL=new URL('sw.js?release=site-presets',location.href).href;
+ const reg=await navigator.serviceWorker.register(workerURL,{scope:'./',updateViaCache:'none'});
+ if(preset&&navigator.onLine&&navigator.serviceWorker.controller?.scriptURL!==workerURL){
+  statusLine.textContent='Preparing the Crying Dolphin preset…';
+  await new Promise((ok,no)=>{
+   const worker=navigator.serviceWorker;
+   const finish=()=>{worker.removeEventListener('controllerchange',check);clearTimeout(timer);};
+   const check=()=>{if(worker.controller?.scriptURL===workerURL){finish();ok();}};
+   const timer=setTimeout(()=>{finish();no(Error('The preset update is still loading. Reopen this link online.'));},75000);
+   worker.addEventListener('controllerchange',check);check();
+  });
+  statusLine.textContent='';
+ }
  if(navigator.serviceWorker.controller&&navigator.onLine){
   // On a cold launch, give a small in-place update time to take control before
   // the new player document imports its audio modules.
@@ -23,7 +43,11 @@ async function ready(){
  if(!navigator.serviceWorker.controller)await new Promise(ok=>navigator.serviceWorker.addEventListener('controllerchange',ok,{once:true}));
 }
 const control=ready();
-const launch=()=>location.replace(new URL('player/v2/index.html',location.href));
+const launch=()=>{
+ const target=new URL('player/v2/index.html',location.href);
+ if(preset)target.searchParams.set('preset',preset);
+ location.replace(target);
+};
 const hash=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),n=>n.toString(16).padStart(2,'0')).join('');
 const decoder=new TextDecoder();
 async function activeCache(){
