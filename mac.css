@@ -1,0 +1,7 @@
+/* The Windows and Mac download buttons side by side, and the Mac first-launch note. */
+.cta-buttons{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+#mac-dialog{width:min(520px,calc(100vw - 36px))}
+#mac-dialog h2{margin-top:0}
+#mac-dialog code{display:inline-block;margin:6px 0 0;padding:3px 7px;border:1px solid #3a3937;border-radius:3px;background:#0d0d0d;color:var(--ink);font-size:13px;overflow-wrap:anywhere}
+#mac-dialog .donate-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+#mac-dialog .donate-actions .download,#mac-dialog .donate-actions .dismiss{margin:0}
