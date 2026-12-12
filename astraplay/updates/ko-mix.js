@@ -10,16 +10,46 @@ let announcer = localStorage.getItem('eyeos-ko-announcer') !== 'off';
 let nativeVoice, nativeVolume = 1;
 const voiceURL = './assets/ui/ko.wav';
 
-export function setupKnockoutAudio(contextProvider) { getContext = contextProvider; }
+// Public speech and the private arcade sample have different mastering.
+const publicSpeech = document.querySelector('meta[name="astraplay-ko-source"]')?.content?.startsWith('/astraplay/audio/ko.wav');
+const savedDb = Number(localStorage.getItem('eyeos-ko-level-db') ?? (publicSpeech ? 4 : 0));
+let voiceDb = Number.isFinite(savedDb) ? Math.max(-12, Math.min(9, savedDb)) : 0;
+const voiceGain = () => 10 ** (voiceDb / 20);
+let voiceSlider;
+
+export function setupKnockoutAudio(contextProvider) {
+  getContext = contextProvider;
+  const toggle = document.getElementById('game-announcer');
+  if (!toggle || voiceSlider) return;
+  const row = document.createElement('label');
+  row.className = 'rhythm-field';
+  row.innerHTML = 'K.O. voice level <output></output><input id="game-ko-level" type="range" min="-12" max="9" step="1">';
+  toggle.closest('label').after(row);
+  voiceSlider = row.querySelector('input');
+  const output = row.querySelector('output');
+  const render = () => { output.value = (voiceDb > 0 ? '+' : '') + voiceDb + ' dB'; };
+  voiceSlider.value = voiceDb;
+  voiceSlider.disabled = !announcer;
+  render();
+  voiceSlider.oninput = () => {
+    voiceDb = Number(voiceSlider.value);
+    localStorage.setItem('eyeos-ko-level-db', String(voiceDb));
+    if (knockoutBus) knockoutBus.gain.setTargetAtTime(voiceGain(), knockoutBus.context.currentTime, .01);
+    setKnockoutVolume(nativeVolume);
+    render();
+  };
+}
 export const knockoutEnabled = () => announcer;
 export function setKnockoutEnabled(value) {
   announcer = value;
   localStorage.setItem('eyeos-ko-announcer', value ? 'on' : 'off');
+  if (voiceSlider) voiceSlider.disabled = !value;
   if (!value) stopKnockout();
+  else prepareKnockout()?.catch(() => {});
 }
 export function setKnockoutVolume(level) {
   nativeVolume = level;
-  if (nativeVoice) { nativeVoice.volume = level; nativeVoice.muted = level === 0; }
+  if (nativeVoice) { nativeVoice.volume = Math.min(1, level * voiceGain()); nativeVoice.muted = level === 0; }
 }
 
 function loadKnockout(ctx) {
@@ -88,6 +118,7 @@ export async function playKnockout(winnerStillOnScreen) {
       if (buffer) {
         if (!knockoutBus) {
           knockoutBus = ctx.createGain();
+          knockoutBus.gain.value = voiceGain();
           knockoutBus.connect(recording || ctx.destination);
         }
         const source = ctx.createBufferSource();

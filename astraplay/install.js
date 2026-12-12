@@ -14,7 +14,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent
 document.getElementById('install').onclick=async()=>{if(promptEvent)await promptEvent.prompt();promptEvent=null;document.getElementById('install').hidden=true;};
 async function ready(){
  if(!window.isSecureContext||!navigator.serviceWorker)throw Error('Open the HTTPS installer in Safari or Chrome.');
- const workerURL=new URL('sw.js?release=disc-7226c8555cd2',location.href).href;
+ const workerURL=new URL('sw.js?release=disc-7226c8555cd2-ko5',location.href).href;
  const registration=await navigator.serviceWorker.getRegistration(location.href);
  const previous=registration?.scope===new URL('./',location.href).href?registration:null;
  let reg=previous,updateOnline=false;
