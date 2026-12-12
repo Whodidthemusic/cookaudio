@@ -1,9 +1,23 @@
 const root=new URL('.',self.location.href),player=new URL('player/',root).href;
-const shell='astraplay-installer-v6.1';
+const shell='astraplay-installer-disc-7226c8555cd2';
 const presetName=url=>['crying-dolphin','manny-dolphin'].includes(url.searchParams.get('preset'))?url.searchParams.get('preset'):null;
 self.importScripts('ko-patch.js','dolphin-code.js','dolphin-patch.js','preset-code.js');
+const discKey=new URL("devices/astra-disc-3ad80b635081054b.glb",root),discModels='astraplay-disc-models';
+async function offlineDisc(){
+ const bucket=await caches.open(discModels),saved=await bucket.match(discKey);
+ if(saved)return saved;
+ const fetched=await fetch(new Request(discKey,{integrity:"sha256-OtgLY1CBBUs0N0vDv3n6Txep1FlapuTxCCa+7DhtLCM="}));
+ if(!fetched.ok)throw Error('Disc Player model download failed.');
+ const model=await fetched.blob();
+ if(model.size!==12220888)throw Error('Incomplete Disc Player model.');
+ const response=new Response(model,{headers:{'Content-Type':'model/gltf-binary','Content-Length':String(model.size)}});
+ await bucket.put(discKey,response.clone());return response;
+}
+async function prepareOfflineDisc(){
+ await offlineDisc();
+}
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- await (await caches.open(shell)).addAll(['./','install.js?release=site-presets-offline','release.json','manifest.webmanifest','preset.webmanifest','three-license.txt','icon-180.png','icon-192.png','icon-512.png','audio/ko.wav?mix=4','updates/ko-mix.js'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await self.skipWaiting();
+ await (await caches.open(shell)).addAll(['./','install.js?release=disc-7226c8555cd2','release.json','manifest.webmanifest','preset.webmanifest','three-license.txt','icon-180.png','icon-192.png','icon-512.png','audio/ko.wav?mix=4','updates/ko-mix.js'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await prepareOfflineDisc();await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function privateAudio(event){
@@ -41,11 +55,13 @@ async function local(req,publicMovie){
   if(req.mode!=='navigate')return new Response(null,{status:404});
   const entry=new URL(root),preset=presetName(new URL(req.url));
   if(preset)entry.searchParams.set('preset',preset);
+  else if(new URL(req.url).searchParams.get('device')==='disc')entry.searchParams.set('device','disc');
   return Response.redirect(entry.href);
  }
  const bucket=await caches.open(await active.text()),url=new URL(publicMovie||req.url);url.search='';
  let hit=await bucket.match(url.href);
  if(publicMovie)return hit?ranged(req,hit):fetch(req);
+ if(url.href===player+"v2/Astra-Disc-Player.glb")return ranged(req,await offlineDisc());
  hit=await dolphinPatch(url,hit,bucket);
  hit=await dolphinPatch(url,hit,bucket,presetCode,presetRevision);
  if(!hit)return new Response('Available in the paired Wi-Fi player.',{status:404});
