@@ -1,7 +1,7 @@
 const root=new URL('.',self.location.href),player=new URL('player/',root).href;
-const shell='astraplay-installer-runner-fe1271caba4d044f';
+const shell='astraplay-installer-stride-53c6df83772a01f6';
 const presetName=url=>['crying-dolphin','manny-dolphin'].includes(url.searchParams.get('preset'))?url.searchParams.get('preset'):null;
-self.importScripts('ko-patch.js?level=5','dolphin-code.js','dolphin-patch.js','preset-code.js','video-code.js?release=video-c3b02efa648223a1');
+self.importScripts('ko-patch.js?level=5','dolphin-code.js','dolphin-patch.js','preset-code.js','video-code.js?release=video-c3b02efa648223a1','launch-code.js?release=stride-53c6df83772a01f6');
 const discKey=new URL("devices/runman-disc-61f714872f64ec83.glb",root),discModels='astraplay-disc-models';
 async function offlineDisc(){
  const bucket=await caches.open(discModels),saved=await bucket.match(discKey);
@@ -17,7 +17,7 @@ async function prepareOfflineDisc(){
  await offlineDisc();
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- await (await caches.open(shell)).addAll(['./','install.js?release=runner-fe1271caba4d044f','release.json','manifest.webmanifest','preset.webmanifest','three-license.txt','icon-180.png','icon-192.png','icon-512.png','audio/ko.wav?mix=4','updates/ko-mix.js?level=5'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await prepareOfflineDisc();await self.skipWaiting();
+ await (await caches.open(shell)).addAll(['./','install.js?release=stride-53c6df83772a01f6','release.json','manifest.webmanifest','preset.webmanifest','three-license.txt','sprinter-180.png','sprinter-192.png','sprinter-512.png','runman-boot.js?release=stride-53c6df83772a01f6','audio/ko.wav?mix=4','updates/ko-mix.js?level=5'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await prepareOfflineDisc();await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function privateAudio(event){
@@ -65,6 +65,7 @@ async function local(req,publicMovie){
  hit=await dolphinPatch(url,hit,bucket);
  hit=await dolphinPatch(url,hit,bucket,presetCode,presetRevision);
  hit=await dolphinPatch(url,hit,bucket,videoCode,videoRevision);
+ hit=await dolphinPatch(url,hit,bucket,launchCode,launchRevision);
  if(!hit)return new Response('Available in the paired Wi-Fi player.',{status:404});
  if(req.mode==='navigate'&&url.href===player+'v2/index.html'&&presetName(new URL(req.url))){
   const path=root.pathname+'manifest.webmanifest',html=(await hit.text()).replace('href="'+path+'"','href="'+root.pathname+'preset.webmanifest"');
