@@ -1,7 +1,7 @@
 const root=new URL('.',self.location.href),player=new URL('player/',root).href;
-const shell='astraplay-installer-stride-53c6df83772a01f6';
+const shell='astraplay-installer-stage-0992bf3c011855b2';
 const presetName=url=>['crying-dolphin','manny-dolphin'].includes(url.searchParams.get('preset'))?url.searchParams.get('preset'):null;
-self.importScripts('ko-patch.js?level=5','dolphin-code.js','dolphin-patch.js','preset-code.js','video-code.js?release=video-c3b02efa648223a1','launch-code.js?release=stride-53c6df83772a01f6');
+self.importScripts('ko-patch.js?level=5','dolphin-code.js','dolphin-patch.js','preset-code.js','video-code.js?release=video-c3b02efa648223a1','launch-code.js?release=stride-53c6df83772a01f6','stage-code.js?release=stage-0992bf3c011855b2');
 const discKey=new URL("devices/runman-disc-61f714872f64ec83.glb",root),discModels='astraplay-disc-models';
 async function offlineDisc(){
  const bucket=await caches.open(discModels),saved=await bucket.match(discKey);
@@ -16,8 +16,9 @@ async function offlineDisc(){
 async function prepareOfflineDisc(){
  await offlineDisc();
 }
+const stageAssets=["assets/stage/night-drive.webp","assets/stage/lunar-ice.webp","assets/stage/sunset-reef.webp"];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- await (await caches.open(shell)).addAll(['./','install.js?release=stride-53c6df83772a01f6','release.json','manifest.webmanifest','preset.webmanifest','three-license.txt','sprinter-180.png','sprinter-192.png','sprinter-512.png','runman-boot.js?release=stride-53c6df83772a01f6','audio/ko.wav?mix=4','updates/ko-mix.js?level=5'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await prepareOfflineDisc();await self.skipWaiting();
+ await (await caches.open(shell)).addAll([...stageAssets,'./','install.js?release=stage-0992bf3c011855b2','release.json','manifest.webmanifest','preset.webmanifest','three-license.txt','sprinter-180.png','sprinter-192.png','sprinter-512.png','runman-boot.js?release=stride-53c6df83772a01f6','audio/ko.wav?mix=4','updates/ko-mix.js?level=5'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await prepareOfflineDisc();await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function privateAudio(event){
@@ -66,6 +67,7 @@ async function local(req,publicMovie){
  hit=await dolphinPatch(url,hit,bucket,presetCode,presetRevision);
  hit=await dolphinPatch(url,hit,bucket,videoCode,videoRevision);
  hit=await dolphinPatch(url,hit,bucket,launchCode,launchRevision);
+ hit=await dolphinPatch(url,hit,bucket,stageCode,stageRevision);
  if(!hit)return new Response('Available in the paired Wi-Fi player.',{status:404});
  if(req.mode==='navigate'&&url.href===player+'v2/index.html'&&presetName(new URL(req.url))){
   const path=root.pathname+'manifest.webmanifest',html=(await hit.text()).replace('href="'+path+'"','href="'+root.pathname+'preset.webmanifest"');
@@ -96,6 +98,13 @@ self.addEventListener('fetch',e=>{
    const blob=await hit.blob();
    return ranged(e.request,new Response(blob,{headers:{'Content-Type':'audio/wav','Content-Length':String(blob.size)}}));
   })());return;
+ }
+ if(e.request.method==='GET'&&u.href.startsWith(player+'assets/stage/')){
+  const path=u.pathname.slice(new URL(player).pathname.length);
+  if(stageAssets.includes(path)){
+   const asset=new URL(path,root);
+   e.respondWith((async()=>await (await caches.open(shell)).match(asset)||fetch(asset))());return;
+  }
  }
  if(u.href.startsWith(player+'local-visual/')){e.respondWith(ownVisual(e.request));return;}
  if(u.href.startsWith(player+'local-audio/')){e.respondWith(privateAudio(e));return;}
