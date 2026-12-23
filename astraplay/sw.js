@@ -1,7 +1,7 @@
 const root=new URL('.',self.location.href),player=new URL('player/',root).href;
-const shell='astraplay-installer-stage-0992bf3c011855b2';
+const shell='astraplay-installer-loops-227c0a971b322e9f';
 const presetName=url=>['crying-dolphin','manny-dolphin'].includes(url.searchParams.get('preset'))?url.searchParams.get('preset'):null;
-self.importScripts('ko-patch.js?level=5','dolphin-code.js','dolphin-patch.js','preset-code.js','video-code.js?release=video-c3b02efa648223a1','launch-code.js?release=stride-53c6df83772a01f6','stage-code.js?release=stage-0992bf3c011855b2');
+self.importScripts('ko-patch.js?level=5','dolphin-code.js','dolphin-patch.js','preset-code.js','video-code.js?release=video-c3b02efa648223a1','launch-code.js?release=stride-53c6df83772a01f6','stage-code.js?release=stage-0992bf3c011855b2','loops-code.js?release=loops-227c0a971b322e9f');
 const discKey=new URL("devices/runman-disc-61f714872f64ec83.glb",root),discModels='astraplay-disc-models';
 async function offlineDisc(){
  const bucket=await caches.open(discModels),saved=await bucket.match(discKey);
@@ -17,8 +17,21 @@ async function prepareOfflineDisc(){
  await offlineDisc();
 }
 const stageAssets=["assets/stage/night-drive.webp","assets/stage/lunar-ice.webp","assets/stage/sunset-reef.webp"];
+const stageLoops={"assets/stage/night-drive.mp4":[10805368,"2950fd5f76998a86","sha256-KVD9X3aZioYq067vBI7Tix0tAseqCr7VYzCr/fRlfGE="],"assets/stage/lunar-ice.mp4":[10669169,"df77e07ec08c410d","sha256-33fgfsCMQQ1L3mGdbMrEWVB/qUc5B7t+s8qU/VoyZM0="],"assets/stage/sunset-reef.mp4":[10799871,"0c824b939da69fe7","sha256-DIJLk52mn+dbZ8/5kBD+8EdE9tT7gf6uc+TjiczZCS0="]};
+async function stageLoop(path){
+ const [size,hash,integrity]=stageLoops[path],url=new URL(path+'?rev='+hash,root);
+ const bucket=await caches.open('runman-stage-loops'),saved=await bucket.match(url);
+ if(saved&&Number(saved.headers.get('Content-Length'))===size)return saved;
+ const fresh=await fetch(new Request(url,{integrity,cache:'no-store'}));
+ if(fresh.status!==200)throw Error('Stage clip unavailable.');
+ const clip=await fresh.blob();
+ if(clip.size!==size)throw Error('Stage clip incomplete.');
+ const headers={'Content-Type':'video/mp4','Content-Length':String(size),'Accept-Ranges':'bytes'};
+ await bucket.put(url,new Response(clip,{headers}));
+ return new Response(clip,{headers});
+}
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- await (await caches.open(shell)).addAll([...stageAssets,'./','install.js?release=stage-0992bf3c011855b2','release.json','manifest.webmanifest','preset.webmanifest','three-license.txt','sprinter-180.png','sprinter-192.png','sprinter-512.png','runman-boot.js?release=stride-53c6df83772a01f6','audio/ko.wav?mix=4','updates/ko-mix.js?level=5'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await prepareOfflineDisc();await self.skipWaiting();
+ await (await caches.open(shell)).addAll([...stageAssets,'./','install.js?release=loops-227c0a971b322e9f','release.json','manifest.webmanifest','preset.webmanifest','three-license.txt','sprinter-180.png','sprinter-192.png','sprinter-512.png','runman-boot.js?release=stride-53c6df83772a01f6','audio/ko.wav?mix=4','updates/ko-mix.js?level=5'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await Promise.all([prepareOfflineDisc(),...Object.keys(stageLoops).map(stageLoop)]);await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function privateAudio(event){
@@ -68,6 +81,7 @@ async function local(req,publicMovie){
  hit=await dolphinPatch(url,hit,bucket,videoCode,videoRevision);
  hit=await dolphinPatch(url,hit,bucket,launchCode,launchRevision);
  hit=await dolphinPatch(url,hit,bucket,stageCode,stageRevision);
+ hit=await dolphinPatch(url,hit,bucket,loopsCode,loopsRevision);
  if(!hit)return new Response('Available in the paired Wi-Fi player.',{status:404});
  if(req.mode==='navigate'&&url.href===player+'v2/index.html'&&presetName(new URL(req.url))){
   const path=root.pathname+'manifest.webmanifest',html=(await hit.text()).replace('href="'+path+'"','href="'+root.pathname+'preset.webmanifest"');
@@ -98,6 +112,12 @@ self.addEventListener('fetch',e=>{
    const blob=await hit.blob();
    return ranged(e.request,new Response(blob,{headers:{'Content-Type':'audio/wav','Content-Length':String(blob.size)}}));
   })());return;
+ }
+ if(e.request.method==='GET'||e.request.method==='HEAD'){
+  const path=u.pathname.slice(u.href.startsWith(player)?new URL(player).pathname.length:root.pathname.length);
+  if(Object.hasOwn(stageLoops,path)){
+   e.respondWith(stageLoop(path).then(hit=>ranged(e.request,hit)));return;
+  }
  }
  if(e.request.method==='GET'&&u.href.startsWith(player+'assets/stage/')){
   const path=u.pathname.slice(new URL(player).pathname.length);
