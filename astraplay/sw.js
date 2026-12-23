@@ -1,15 +1,15 @@
 const root=new URL('.',self.location.href),player=new URL('player/',root).href;
-const shell='astraplay-installer-video-2363ab9b7fe54db7';
+const shell='astraplay-installer-disc-61f714872f64ec83';
 const presetName=url=>['crying-dolphin','manny-dolphin'].includes(url.searchParams.get('preset'))?url.searchParams.get('preset'):null;
 self.importScripts('ko-patch.js?level=5','dolphin-code.js','dolphin-patch.js','preset-code.js','video-code.js?release=video-2363ab9b7fe54db7');
-const discKey=new URL("devices/astra-disc-3ad80b635081054b.glb",root),discModels='astraplay-disc-models';
+const discKey=new URL("devices/runman-disc-61f714872f64ec83.glb",root),discModels='astraplay-disc-models';
 async function offlineDisc(){
  const bucket=await caches.open(discModels),saved=await bucket.match(discKey);
  if(saved)return saved;
- const fetched=await fetch(new Request(discKey,{integrity:"sha256-OtgLY1CBBUs0N0vDv3n6Txep1FlapuTxCCa+7DhtLCM="}));
+ const fetched=await fetch(new Request(discKey,{integrity:"sha256-YfcUhy9k7IP9MGlpPu/VFfTQUyBa1Defj/JfYFC9MFg="}));
  if(!fetched.ok)throw Error('Disc Player model download failed.');
  const model=await fetched.blob();
- if(model.size!==12220888)throw Error('Incomplete Disc Player model.');
+ if(model.size!==12161896)throw Error('Incomplete Disc Player model.');
  const response=new Response(model,{headers:{'Content-Type':'model/gltf-binary','Content-Length':String(model.size)}});
  await bucket.put(discKey,response.clone());return response;
 }
@@ -17,7 +17,7 @@ async function prepareOfflineDisc(){
  await offlineDisc();
 }
 self.addEventListener('install',e=>e.waitUntil((async()=>{
- await (await caches.open(shell)).addAll(['./','install.js?release=video-2363ab9b7fe54db7','release.json','manifest.webmanifest','preset.webmanifest','three-license.txt','icon-180.png','icon-192.png','icon-512.png','audio/ko.wav?mix=4','updates/ko-mix.js?level=5'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await prepareOfflineDisc();await self.skipWaiting();
+ await (await caches.open(shell)).addAll(['./','install.js?release=disc-61f714872f64ec83','release.json','manifest.webmanifest','preset.webmanifest','three-license.txt','icon-180.png','icon-192.png','icon-512.png','audio/ko.wav?mix=4','updates/ko-mix.js?level=5'].map(p=>new Request(new URL(p,root),{cache:'reload'})));await prepareOfflineDisc();await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function privateAudio(event){
