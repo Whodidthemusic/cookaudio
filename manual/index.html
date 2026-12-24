@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>COOK Manual — COOK 20.7 Beta</title>
+<title>COOK Manual — COOK 20.8 Beta</title>
 <meta name="description" content="The official COOK manual: setup, every panel, recording, beats, mixing, exporting and shortcuts, with screenshots.">
 <link rel="icon" type="image/png" href="../assets/icon.png">
 <style>
@@ -43,7 +43,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <div class="wrap">
 <aside aria-label="Manual contents"><p>Contents</p><ol><li><a href="#welcome-to-cook">Welcome to COOK</a></li><li><a href="#install-and-first-setup">Install and first setup</a></li><li><a href="#a-tour-of-the-screen">A tour of the screen</a></li><li><a href="#browser-finding-sounds">Browser: finding sounds</a></li><li><a href="#arrangement-building-the-song">Arrangement: building the song</a></li><li><a href="#recording">Recording</a></li><li><a href="#sequencer-making-beats">Sequencer: making beats</a></li><li><a href="#piano-roll-melodies-and-bends">Piano Roll: melodies and bends</a></li><li><a href="#sample-lab-tune-stretch-and-chop">Sample Lab: tune, stretch and chop</a></li><li><a href="#clip-lab-and-stems">Clip Lab and stems</a></li><li><a href="#instruments-plugins-and-chords">Instruments, plugins and chords</a></li><li><a href="#mixer-and-effects">Mixer and effects</a></li><li><a href="#automation-making-things-move">Automation: making things move</a></li><li><a href="#chain-gang-wordplay-and-ara-plugins">CHAIN GANG, WORDPLAY and ARA plugins</a></li><li><a href="#multiplayer-and-cook-sessions">Multiplayer and COOK Sessions</a></li><li><a href="#import-open-save-and-export">Import, open, save and export</a></li><li><a href="#make-it-yours">Make it yours</a></li><li><a href="#settings-and-housekeeping">Settings and housekeeping</a></li><li><a href="#keyboard-and-mouse-shortcuts">Keyboard and mouse shortcuts</a></li><li><a href="#troubleshooting-and-help">Troubleshooting and help</a></li></ol></aside>
 <main id="top">
-<div class="hero"><p class="sub">Official manual</p><h1>COOK 20.7 Beta</h1></div>
+<div class="hero"><p class="sub">Official manual</p><h1>COOK 20.8 Beta</h1></div>
 
 <p>Updated December 4, 2026</p>
 <h2 id="welcome-to-cook">Welcome to COOK</h2>
@@ -404,7 +404,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <h2 id="instruments-plugins-and-chords">Instruments, plugins and chords</h2>
 <h3 id="add-an-instrument">Add an instrument</h3>
 <ol>
-<li>In the Sequencer, press <strong>+ VST</strong>. The instrument list is sorted into folders by maker, A to Z. <strong>Find an instrument...</strong> at the top searches them all by name, maker or kind: type, then press Enter or double-click.</li>
+<li>In the Sequencer, press <strong>+ VST</strong>. The instrument list is sorted into folders by maker, A to Z. The <strong>search box</strong> at the top finds them all by name, maker or kind: click it, or just start typing while the list is open, then press Enter or double-click.</li>
 <li>Pick an instrument. It gets its own Sequencer row and its own mixer channel, and its window opens.</li>
 <li>Play it from your laptop keys straight away, or from a MIDI keyboard. <strong>KEYS</strong> in the window's header turns laptop-key playing off.</li>
 <li>Draw its notes in the Piano Roll, light its steps, or record what you play with <strong>REC</strong>.</li>
@@ -439,7 +439,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 </table>
 <p><strong>Plugin window too small or too big?</strong> Open the gear page in the plugin's window. <strong>Zoom</strong> asks the plugin to draw bigger or smaller. A plugin that opens tiny on a high-resolution screen can be set to <strong>Size: enlarge (Windows)</strong>.</p>
 <h3 id="plugins-that-come-with-cook">Plugins that come with COOK</h3>
-<p>These are already inside COOK and appear in the lists without installing anything:</p>
+<p>These are already inside COOK and appear in the lists without installing anything. Everything made by Cook Audio sits in the <strong>Cook Audio</strong> folder, first in every plugin list:</p>
 <table>
 <thead>
 <tr>
@@ -489,6 +489,14 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <td>Scopes, meters and neon displays</td>
 </tr>
 <tr>
+<td>CYBERPITCH</td>
+<td>Vocal tuning, from natural to hard-snapped</td>
+</tr>
+<tr>
+<td>COMMS</td>
+<td>Radio, phone and codec sounds for vocals, drums and anything else</td>
+</tr>
+<tr>
 <td>Staples, JUMPSKIP, Steve73</td>
 <td>COOK's built-in effects and console</td>
 </tr>
@@ -521,7 +529,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 </ul>
 <h3 id="effects">Effects</h3>
 <ol>
-<li>Click an empty effect slot to insert an effect: a Staples effect, a plugin that came with COOK, or one of your own. <strong>Find an effect...</strong> at the top of the list searches them all.</li>
+<li>Click an empty effect slot to insert an effect: a Staples effect, a plugin that came with COOK, or one of your own. The <strong>search box</strong> at the top of the list finds them all: click it, or just start typing while the list is open.</li>
 <li>Click a slot's name to open its window. Click its lamp to switch it on and off; <strong>Ctrl-click</strong> to hear only that effect.</li>
 <li>Each slot has a wet/dry knob. Right-click a slot to replace or remove the effect.</li>
 <li><strong>Save FX rack preset</strong> and <strong>Load FX rack preset</strong> (in the slot menu) keep a whole chain of effects to reuse.</li>
@@ -663,6 +671,7 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <ul>
 <li><strong>Ctrl+S</strong> saves the project. <strong>Ctrl+Shift+S</strong> saves it under a new name.</li>
 <li><strong>Shift+Z</strong> saves a <strong>portable ZIP</strong>: the project plus every sound it uses, so it opens on any computer. A saved ZIP counts as saved, so COOK will not nag you about unsaved changes when you close. Opening a ZIP you have opened before goes back to its working folder with your last save, and each Save also updates the ZIP itself.</li>
+<li>Closing COOK with unsaved changes asks first: <strong>SAVE &amp; CLOSE</strong>, <strong>DON'T SAVE</strong> or <strong>CANCEL</strong>.</li>
 <li><strong>File &gt; Recent Sessions</strong> lists the last 20 projects you opened or saved. A project on an unplugged drive stays in the list; plug the drive back in to open it.</li>
 <li>Everything you change is saved with the project: chords, Sample Lab settings, plugin settings, WORDPLAY edits and the layout of your panels.</li>
 </ul>
@@ -757,6 +766,16 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <li><strong>Cubase</strong>: <strong>File &gt; Import &gt; DAWproject</strong>. <strong>Studio One</strong> and <strong>Bitwig</strong>: open the .dawproject. The MIDI parts arrive without instruments, so pick one for each.</li>
 <li><strong>Ableton Live, FL Studio, REAPER and the rest</strong>: set the project to the same tempo, time signature and sample rate, drag in the .mid file for the tempo and MIDI parts, then drag all the stems in at bar 1.</li>
 </ul>
+<h3 id="song-info-and-splits">Song info and splits</h3>
+<p>The <strong>record button with a slice lifted out</strong>, on the top bar beside the AI bot, opens the song's paperwork. It lights up once the song has info filled in. Everything you type is saved as you go and stays on your computer.</p>
+<ul>
+<li><strong>THIS SONG</strong>: title, artist, date, label, ISRC, ISWC and notes, saved inside the project. Below them are two tables: <strong>publishing splits</strong> (who wrote the song) and <strong>master splits</strong> (who owns the recording). Each has a CHECK line that turns green at 100% and tells you what is missing or over until then.</li>
+<li><strong>MY INFO</strong>: your name, PRO, IPI number, publisher and contact details. Fill them in once and <strong>ADD ME</strong> puts you on any song. Change them whenever you need to; songs you already filled in keep what they had unless you press <strong>UPDATE THIS SONG FROM MY INFO</strong>.</li>
+<li><strong>COLLABORATORS</strong>: people you work with, saved to pick from on any song. <strong>SAVE WRITERS TO COLLABORATORS</strong> keeps everyone on the current song.</li>
+<li><strong>ISRC LIST</strong>: every ISRC COOK has given out, with its song and date. Add codes you gave out before so the numbering carries on from them, and save the list as a CSV.</li>
+<li><strong>Export</strong> the split sheet at any point as a <strong>PDF</strong> (with a signature line for everyone named), <strong>CSV</strong>, <strong>rich text</strong> or <strong>text</strong>.</li>
+</ul>
+<p><strong>ISRC codes.</strong> Type in a code from your distributor, or make your own: your country's ISRC agency gives you a country code and a registrant code once. Enter both under MY INFO and <strong>GENERATE ISRC</strong> gives each song the next unused code. COOK cannot make valid codes without your registrant code.</p>
 <h2 id="make-it-yours">Make it yours</h2>
 <h3 id="skins">Skins</h3>
 <p><strong>View &gt; Skin</strong> chooses how COOK looks. <strong>Studio</strong> is COOK's own dark look. <strong>Classic</strong> is a cream, black-outlined look with pixel type, square buttons and the pixel flame in the menu bar. The new skin shows the next time COOK opens; your projects, layout and sounds are not changed. Theme colours work in both skins.</p>
@@ -813,6 +832,13 @@ code,kbd{background:#1a1a19;border:1px solid var(--line);border-radius:4px;paddi
 <h3 id="updates">Updates</h3>
 <p>When a newer COOK is out and you are online, a <strong>NEW UPDATE</strong> pill flashes inside COOK, and a reminder shows in the hint display now and then. Download the update from cookaudio.app, close COOK, and run the installer into the same folder. Your projects and settings stay as they are.</p>
 <h2 id="keyboard-and-mouse-shortcuts">Keyboard and mouse shortcuts</h2>
+<p>Press <strong>?</strong> or open <strong>Help &gt; Keyboard shortcuts</strong> for the full list inside COOK, with a search box. Every shortcut there can be changed: click an action, then press the key you want, with Ctrl, Shift and Alt if you like. COOK tells you when a key is already taken and asks before moving it. Right-click an action to give it COOK's own key back.</p>
+<ul>
+<li><strong>Presets</strong> switch the whole set at once: COOK's own keys, or sets that follow the habits of FL Studio, Pro Tools, Ableton Live, Cubase, Studio One, REAPER and Logic Pro. Type a name and press <strong>SAVE PRESET</strong> to keep your own.</li>
+<li>Some actions have no key until you give them one: show or hide each panel, metronome, loop, export, add tracks, song info and the manual.</li>
+<li><strong>J</strong>, <strong>Esc</strong>, <strong>Tab</strong> and the <strong>arrow keys</strong> always stay the same.</li>
+</ul>
+<p>The tables below show COOK's own keys.</p>
 <h3 id="keys">Keys</h3>
 <table>
 <thead>
