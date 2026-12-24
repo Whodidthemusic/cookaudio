@@ -149,6 +149,46 @@
           <p><strong>Staples Reverb</strong> From tight rooms to huge halls. Control the bass and treble tails separately, sync the pre-delay, and duck the wash so vocals stay up front.</p>
         </div>
       </section>
+      <section id="remote" aria-labelledby="remote-title" tabindex="-1">
+        <style>
+          #remote{border-top:1px solid #72716d;padding:clamp(32px,4vw,68px) 0;scroll-margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(22px,3vw,60px)}
+          #remote h2{margin:0;display:flex;align-items:center;gap:.19em;font:900 clamp(44px,6.4vw,110px)/.93 var(--display);letter-spacing:-.012em;text-transform:uppercase}
+          #remote h2 img{width:.8em;height:.8em}
+          #remote h2 span{color:#929aff}
+          #remote p{margin:0}
+          #remote .remote-tag{margin-top:10px;font:900 clamp(26px,2.7vw,46px)/1.05 var(--display);text-transform:uppercase}
+          #remote .remote-info{font-size:clamp(17px,1.4vw,23px);line-height:1.48;color:#dedddc;max-width:45ch;margin-top:16px}
+          #remote .remote-steps{max-width:48ch;font-size:clamp(15px,1.13vw,18px);line-height:1.55;color:var(--muted);margin-top:16px}
+          #remote .remote-steps a{color:var(--ink);text-underline-offset:3px}
+          #remote .remote-actions{display:flex;align-items:center;gap:16px 22px;flex-wrap:wrap;margin:26px 0 12px}
+          #remote .remote-demo{font-size:17px;font-weight:700;text-underline-offset:5px;color:#b0b6ff}
+          #remote .remote-art{display:flex;justify-content:center;align-items:center;position:relative;isolation:isolate;padding:4% 0;text-decoration:none}
+          #remote .remote-art::before{content:"";position:absolute;inset:-3% -3%;z-index:-1;background:radial-gradient(ellipse,#4651cc88 0%,#292ba455 40%,transparent 70%)}
+          #remote .remote-art img{width:41%;max-width:294px;height:auto;border:clamp(3px,.4vw,7px) solid #222333;outline:1px solid #646686;border-radius:11% / 5.5%;box-shadow:0 14px 32px #0009}
+          #remote .remote-art img:first-child{z-index:1;transform:translateY(4%) rotate(-4deg)}
+          #remote .remote-art img+img{margin-left:-1%;transform:translateY(-4%) rotate(4deg)}
+          @media(max-width:850px){#remote{grid-template-columns:1fr;gap:24px}#remote .remote-art{width:min(100%,520px);justify-self:center}#remote h2{font-size:clamp(38px,11vw,76px)}#remote .remote-info,#remote .remote-steps{max-width:54ch}}
+          @media(max-width:480px){#remote .remote-actions{margin-top:20px;gap:18px}#remote .download{width:100%;font-size:15px;padding-inline:8px;gap:8px}}
+        </style>
+        <div>
+          <h2 id="remote-title"><img src="./remote/remote-mark.png" width="64" height="64" loading="lazy" alt="">COOK <span>Remote</span></h2>
+          <p class="remote-tag">Stay at the mic.</p>
+          <p class="remote-info">Record yourself from your phone. Jump back four bars, punch in and replay the take. Adjust your mix or save the session as a ZIP without leaving the booth.</p>
+          <p class="remote-steps">Open <a href="#download">COOK 20.8 or later</a> and Remote on your Windows PC. Join the same trusted Wi-Fi on your phone and scan the QR code. The controls open in your browser.</p>
+          <div class="remote-actions">
+            <a class="download" id="remote-download" href="https://downloads.cookaudio.app/COOK-Remote-Setup-0.4.0-x64.exe">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>
+              Download Remote for Windows
+            </a>
+            <a class="remote-demo" href="./remote/">Try the demo &rarr;</a>
+          </div>
+          <p class="release-note">Version 0.4.0 &middot; Windows 10 and 11, 64-bit &middot; 37.5 MB</p>
+        </div>
+        <a class="remote-art" href="./remote/" aria-label="Try the interactive COOK Remote demo">
+          <img src="./remote/transport.png" width="390" height="822" loading="lazy" alt="COOK Remote recording and timeline controls">
+          <img src="./remote/mixer.png" width="390" height="822" loading="lazy" alt="Track faders and pan controls in the phone mixer">
+        </a>
+      </section>
     <section class="cookcam" id="cookcam" aria-labelledby="cookcam-title" tabindex="-1">
         <div class="cookcam-copy">
           <h2 id="cookcam-title"><svg class="cookcam-mark" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><defs><linearGradient id="cookcam-g" gradientUnits="userSpaceOnUse" x1="20" y1="180" x2="180" y2="20"><stop offset="0" stop-color="#10c95c"/><stop offset=".55" stop-color="#a8ee2c"/><stop offset="1" stop-color="#ffe53a"/></linearGradient></defs><path d="M22 66 V40 Q22 22 40 22 H66 M134 22 H160 Q178 22 178 40 V66 M178 134 V160 Q178 178 160 178 H134 M66 178 H40 Q22 178 22 160 V134" fill="none" stroke="url(#cookcam-g)" stroke-width="14" stroke-linecap="round"/><circle cx="100" cy="100" r="38" fill="url(#cookcam-g)"/></svg><span>COOK<i>cam</i></span></h2>

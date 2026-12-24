@@ -1,0 +1,466 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>COOK Remote Demo</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; form-action 'none'">
+<link rel="icon" type="image/png" sizes="256x256" href="remote-mark.png">
+<link rel="apple-touch-icon" href="remote-mark.png">
+<style>
+*{box-sizing:border-box;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark;--green:#52f79b;--dim:#b2b3bd;--red:#ff4225;background:#090a0d;color:white;font:15px Arial,sans-serif}
+body{margin:auto;max-width:520px;padding:max(16px,env(safe-area-inset-top)) 5% max(16px,env(safe-area-inset-bottom));padding-inline:min(5vw,24px)}
+main{height:calc(100svh - 44px);min-height:610px;max-height:910px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+header,.row,nav,footer,.deck{display:flex;align-items:center;justify-content:space-between;gap:10px}
+small,button,header,label{font:700 11px Arial;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
+header{color:white;letter-spacing:4px;font-size:13px}strong{font:italic 1000 27px Arial;letter-spacing:-1px;-webkit-text-stroke:.4px;margin-right:5px}
+#link{margin-left:auto;font-size:10px;letter-spacing:1px}#link:before{content:'';display:inline-block;width:8px;height:8px;background:currentColor;border-radius:100%;box-shadow:0 0 10px currentColor;margin-right:6px}
+h2{margin:5px 0 0;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#clock{font:700 clamp(42px, min(16vw,8.2svh),72px)/1 Consolas,monospace;letter-spacing:-2px;margin:8px 0}
+button,select{border:0;background:transparent;color:white;cursor:pointer;min-height:44px;padding:0}
+button:active{opacity:.6;transform:scale(.96)}button:disabled{opacity:.38}
+select{font:bold 18px Arial;min-width:0;max-width:56%;text-overflow:ellipsis}option{background:#18191c}
+input{min-width:0;flex:1;accent-color:var(--green);height:32px;margin:0;touch-action:pan-y}
+#scrub{width:100%;accent-color:white;display:block}
+#meter{height:15px;background:linear-gradient(90deg,var(--green) var(--peak,0%),#19352c 0);mask:repeating-linear-gradient(90deg,#000 0 1.5%,transparent 1.5% 2.4%);margin:5px 0}
+.on,#mix,.good{color:var(--green)}.hot,#arm.on{color:var(--red)}
+#arm{min-width:65px;border:1px solid #41434a;border-radius:30px;min-height:34px}
+#arm.on{border-color:currentColor}
+nav button,footer button,.deck button{flex:1;display:grid;justify-items:center;align-content:center;gap:7px;min-height:54px}
+svg{width:28px;height:28px;fill:currentColor;stroke-linejoin:round;stroke-linecap:round}
+#jumps{display:flex;gap:4px;align-items:center;margin:2px 0 6px}
+#jumps button{background:#202127;flex:1;letter-spacing:0;font-size:15px;border-radius:9px}
+#jumps small{font-size:10px;letter-spacing:1px;margin:0 3px}
+#jumps button:active{color:var(--green)}
+#scrub{height:42px;touch-action:none}
+#timeline{font-size:10px}
+nav button{background:#191a20;border-radius:14px}
+@media(max-height:730px){#rec{width:min(38vw,19svh)}#clock{font-size:44px;margin:3px 0}nav button{min-height:44px}#meter{height:10px}#scrub{height:34px}}
+.deck{gap:0}
+#rec{flex:none;width:min(46vw,24svh,210px);aspect-ratio:1;border-radius:50%;border:6px solid #160805;box-shadow:0 -2px 1px #666,0 0 0 5px #19191c,0 10px 22px #000,inset 0 3px 5px #ffb087,inset 0 -5px 10px #c21d00;background:repeating-radial-gradient(transparent 0 1px,#620c0026 1.5px 2px),conic-gradient(#ff815b,#ff3109,#da1c00,#ff4620,#ff8660,#ff360e,#d92404,#ff4213,#ff815b)}
+#rec.live{box-shadow:0 0 35px #ff270989,inset 0 0 14px #ffbb96}
+#rec.live:after{content:'';background:white;border-radius:5px;width:42px;height:42px}
+.deck svg{width:37px;height:37px}footer button+button{border-left:1px solid #38393f}footer{gap:0}
+dialog{width:min(100%,520px);max-height:90svh;border:none;background:#121317;color:white;border-radius:20px;padding:16px}
+dialog::backdrop{background:#000b}.strip{border-top:1px solid #34363c;padding:10px 0}.strip button{min-width:36px}.strip .name{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.strip small{min-width:54px;text-align:right;letter-spacing:0}
+#notice{position:fixed;top:14%;left:50%;transform:translateX(-50%);background:white;color:#111;border-radius:12px;font-weight:bold;padding:14px;width:min(90%,400px);z-index:5}
+#notice:empty{display:none}#db{letter-spacing:0;min-width:52px}#status{font-size:10px;letter-spacing:1px}
+
+#gain,.strip input{
+ appearance:none;-webkit-appearance:none;cursor:pointer;
+ background:linear-gradient(to right,#3a3b43 var(--from),var(--ink) var(--from) var(--to),#3a3b43 var(--to)) center/100% 7px no-repeat
+}
+.strip input[aria-label=Pan]{
+ background:linear-gradient(#b9bbc4,#b9bbc4) center/2px 14px no-repeat,
+ linear-gradient(to right,#363740 var(--from),var(--ink) var(--from) var(--to),#363740 var(--to)) center/100% 4px no-repeat
+}
+input:not(#scrub)::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:17px;height:17px;border:1px solid #ffffff99;border-radius:50%;background:var(--ink);box-shadow:0 1px 4px #0009}
+input:not(#scrub)::-moz-range-thumb{width:16px;height:16px;border:1px solid #ffffff99;border-radius:50%;background:var(--ink)}
+.strip .name:before{content:'';display:inline-block;width:9px;height:9px;margin-right:9px;border-radius:3px;background:var(--track)}
+.strip label{color:var(--pan)}
+
+#zip[hidden]{display:none}
+#zip{color:var(--green)}
+#notice{overflow-wrap:anywhere}
+@media(max-width:420px){footer button{font-size:10px;letter-spacing:.7px}}
+@media(max-width:360px){footer button{font-size:9px;letter-spacing:.3px}}
+#replaceZip{width:min(90%,420px);padding:24px;border:1px solid #35383e}
+#replaceZip h2{margin:0}
+#replaceZip p{line-height:1.4}
+#zipFile{display:block;color:white;overflow-wrap:anywhere;margin:18px 0 4px}
+#zipDir{display:block;color:#b8bec7;font:13px/1.45 "Segoe UI",sans-serif;overflow-wrap:anywhere}
+#replaceZip button{flex:1;background:#303239;border-radius:12px}
+#replaceZip #overwrite{background:#ff573e;color:#120808}
+:root{background:#090d1d;--green:#75f6a2;--dim:#b8c0d9;--blue:#9299ff;--edge:#424962;--surface:#1b2136;--red:#ff4764;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{padding-inline:min(4.4vw,22px);padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+main{height:calc(100svh - max(12px,env(safe-area-inset-top)) - max(12px,env(safe-area-inset-bottom)));min-height:650px;max-height:940px}
+header,small,label,button,select{font-family:inherit;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500}
+header{font-size:20px;font-weight:350;gap:9px;border-bottom:1px solid var(--edge);padding:0 2px 12px}
+strong{font:italic 900 22px/1 "Segoe UI",Arial,sans-serif;letter-spacing:-.6px;-webkit-text-stroke:0;margin:0}
+#link{font-size:14px;letter-spacing:0;font-weight:450;color:#fafbff}
+#link:before{width:10px;height:10px;box-shadow:none;background:var(--dot,#ffbc57);margin-right:8px}
+#link.good{--dot:var(--green)}#link.hot{--dot:var(--red)}
+#session{margin:4px 2px 0;text-align:left;gap:8px}
+#title{font-size:21px;letter-spacing:-.5px;margin:0;min-width:0;font-weight:650}
+#status{font-size:12px;letter-spacing:0;text-align:right;max-width:53%;line-height:1.25}
+#clock{font:600 clamp(46px,min(16.5vw,8.5svh),74px)/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;margin:4px 0 6px}
+#position{justify-content:center;gap:0}
+#position small{font-size:17px;color:#c0c7de;flex:1;line-height:1;font-weight:400}
+#timeline{font-size:0;height:19px;border-left:1px solid #606784}
+#scrub{appearance:none;-webkit-appearance:none;height:38px;margin:4px auto 0;width:97%;background:linear-gradient(90deg,#8b92ff var(--pct,0%),#474f6a 0) center/100% 5px no-repeat}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:100%;background:#8b92ff;box-shadow:0 0 0 4px #858aff18}
+#scrub::-moz-range-thumb{width:17px;height:17px;border:0;border-radius:50%;background:#8b92ff}
+#ruler{display:flex;justify-content:space-between;width:96%;margin:-4px auto 9px;color:#c4c9dd;font-size:11px;font-variant-numeric:tabular-nums;background:repeating-linear-gradient(90deg,#737c9c 0 1px,transparent 1px 5%) left top/100% 6px no-repeat}
+#ruler span{position:relative;padding-top:13px;min-width:1px;text-align:center}
+#ruler span:before{position:absolute;top:0;left:50%;content:"";width:1px;height:10px;background:#bbbfd4}
+#ruler span:first-child:before{left:0}#ruler span:last-child:before{left:auto;right:0}
+#jumps{gap:6px;margin:0}
+#jumps button,nav button,.deck button:not(#rec),#mix,#arm{background:linear-gradient(150deg,#232a41,#1b2034);border:1px solid #3e455e;font-weight:500}
+#jumps button{font-size:15px;min-height:40px;border-radius:9px}
+#jumps small{font-size:12px;margin:0}
+#channel{background:linear-gradient(125deg,#1e253e,#171e33);border:1px solid #272f4a;margin:0 -4px;border-radius:15px;padding:8px 13px}
+#trackRow{gap:9px;justify-content:flex-start}
+#dot{width:14px;height:14px;border-radius:50%;background:var(--track);flex:none}
+#track{flex:1;margin-right:3px;max-width:none;font-weight:550;font-size:16px}
+#arm,#mix{display:flex;align-items:center;justify-content:center;border-radius:8px;min-height:36px;padding:0 12px;font-size:14px;gap:6px}
+#mix{color:white}#mix svg{width:17px;height:17px}
+#arm{min-width:56px;color:#aab0ff;border-color:#8990ff}
+#arm.on{background:#471f38;border-color:#ff5876;color:#ffa1b2}
+#meter{height:12px;margin:9px 0;background:linear-gradient(90deg,var(--green) var(--peak,0%),#303b50 0);mask:repeating-linear-gradient(90deg,#000 0 2%,transparent 2% 3%);-webkit-mask:repeating-linear-gradient(90deg,#000 0 2%,transparent 2% 3%)}
+#db{font-size:13px;text-align:right;color:#fff;font-variant-numeric:tabular-nums}
+label[for=gain]{display:flex;color:#fff}
+label[for=gain] svg{width:22px;height:22px}
+#gain,.strip input{background-size:100% 5px}
+nav{padding:0 9px;gap:6%}
+nav button{border-radius:14px;min-height:48px}
+nav svg{width:24px;height:24px}
+#play{background:#888fff;border-color:#a1a7ff;flex:1.2;color:white}
+#play.on{background:#343f80;color:var(--green);border-color:var(--green)}
+.deck{justify-content:space-between;gap:6%}
+.deck button:not(#rec){display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:14px;color:white;font-size:14px}
+.deck button:disabled{opacity:.55}
+.deck svg{width:23px;height:23px}
+#rec{background:#ff3652;border:3px solid white;border-radius:50%;width:clamp(70px,10.5svh,97px);box-shadow:0 0 0 5px #ff36520c}
+#rec.live{background:#ed2145;box-shadow:0 0 24px #ff284a66}
+#rec.live:after{width:28px;height:28px}
+footer{border-top:1px solid var(--edge);padding:14px 0 7px}
+footer button,footer #zip{font-size:13px;letter-spacing:0;color:white;font-weight:450;gap:6px;min-height:47px}
+footer button.on{color:#a5abff}
+footer button+button{border-color:var(--edge)}
+footer svg{width:25px;height:25px}
+dialog{background:#11172c;border:1px solid #39425e;box-shadow:0 20px 60px #0008}
+dialog::backdrop{background:#030614ba}
+dialog h2{font-size:22px}
+#done,.strip .name.on{color:#adb3ff}
+.strip{padding:10px 4px;border-color:#303852}
+.strip .name{font-size:16px;font-weight:600}
+.strip button:not(.name){font-size:13px;min-width:48px;min-height:36px;background:#232b45;border-radius:9px}
+.strip button:not(.name).on{color:#161a31;background:#acb2ff}
+.strip small{font-size:13px;color:#dbe0f6}
+.strip .name:before{border-radius:50%;width:11px;height:11px}
+@media(max-height:740px),(max-width:360px){
+ main{min-height:596px}
+ header{padding-bottom:7px;font-size:17px}strong{font-size:19px}#link{font-size:12px}
+ #clock{font-size:46px;margin:2px 0}#title{font-size:18px}
+ #position small{font-size:14px}#scrub{height:32px;margin:0 auto}
+ #ruler{margin-bottom:3px}#channel{padding:5px 10px}#meter{margin:4px 0;height:9px}
+ #arm,#mix{padding:0 8px;min-width:44px;font-size:13px}
+ #jumps{gap:4px}#jumps button{min-height:36px}#jumps small{font-size:11px}
+ nav button{min-height:43px}#rec{width:66px}.deck{gap:4%}.deck button:not(#rec){font-size:13px;gap:4px}
+ footer{padding:8px 0 2px}footer button,footer #zip{font-size:12px}
+}
+#link{min-height:32px;display:flex;align-items:center;gap:0;padding:0 2px;font-size:13px}
+#link.good:after{content:attr(data-ms);font-size:11px;letter-spacing:0;color:#bbc3df;margin-left:6px;font-variant-numeric:tabular-nums}
+#link.slow{--dot:#ffbf6b}
+#signal{width:min(91%,420px);padding:22px}
+#signal h2{margin:0}#signal button{color:var(--blue);padding:0 4px}
+#signal p{color:var(--dim);line-height:1.45;font-size:14px}
+#signal .stat{border-bottom:1px solid var(--edge);padding:13px 0}
+#signal output{font-variant-numeric:tabular-nums;color:#bfcbff;font-size:16px}
+#signal #quality{color:white;font-weight:600}
+@media(max-width:365px){#link{font-size:12px}#link.good:after{font-size:10px}header{gap:5px}}
+#brand{display:block;flex:none}
+@media(max-width:380px){#brand{width:23px;height:23px}header{font-size:15px;gap:5px}header strong{font-size:18px}}
+@media(max-width:335px){#link.good:after{display:none}}
+</style>
+
+<aside style="display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:10px 0;color:#c5c9dd"><a style="color:white" href="../#remote">&larr; Get Remote</a>Silent demo &middot; No audio captured</aside><main>
+<header><img id=brand src="remote-mark.png" width="28" height="28" alt=""><strong>COOK</strong> Remote <button id=link aria-label="Connection details">Connecting</button></header>
+<div class=row id=session><h2 id=title>Waiting for COOK</h2><small id=status>Session</small></div><section><div id=clock>00:00.00</div>
+<div class=row id=position><small id=bar>Bar 1</small><label id=timeline for=scrub>Timeline</label><small id=bpm></small></div>
+<input type=range min=0 max=60 step=.01 value=0 id=scrub aria-label="Timeline">
+<div id=ruler aria-hidden=true><span></span><span></span><span></span><span></span><span></span></div><div id=jumps role=group aria-label="Jump by bars">
+<button data-bars="-8">−8</button><button data-bars="-4">−4</button><button data-bars="-1">−1</button><small>Bars</small><button data-bars="1">+1</button><button data-bars="4">+4</button><button data-bars="8">+8</button></div>
+</section><section id=channel aria-label="Selected track"><div class=row id=trackRow><span id=dot></span><select id=track aria-label="Track"></select><button id=arm>Arm</button><button id=mix><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M4 3v6m0 4v8m8-18v11m0 4v3m8-18v3m0 4v11M2 9h4v4H2zM10 14h4v4h-4zM18 6h4v4h-4z"/></svg>Mixer</button></div><div id=meter></div>
+<div class=row><label for=gain><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 9h4l6-5v16l-6-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg></label><input aria-label="Volume" type=range min=-60 max=12 step=.5 value=0 id=gain><small id=db>0 dB</small></div></section>
+<nav><button id=start aria-label="Return to start"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 10l9-8 9 8v11h-6v-7H9v7H3z"/></svg></button>
+
+<button id=play aria-label=Play><svg viewBox="0 0 24 24"><path d="M4 1v22l18-11z"/></svg></button>
+<button id=stop aria-label=Stop><svg viewBox="0 0 24 24"><rect x=2 y=2 width=20 height=20 rx=2 /></svg></button>
+</nav>
+<div class=deck><button id=replay><svg viewBox="0 0 24 24"><path fill=none stroke=currentColor stroke-width=2.4 d="M3 4v5h5M3 9a9 9 0 1 1 0 6"/></svg>Replay</button><button id=rec aria-label="Record or punch out" title="Record or punch out"></button><button id=retake><svg style="transform:scaleX(-1)" viewBox="0 0 24 24"><path fill=none stroke=currentColor stroke-width=2.4 d="M3 4v5h5M3 9a9 9 0 1 1 0 6"/></svg>Retake</button></div>
+<footer><button id=count><svg viewBox="0 0 24 24"><circle cx=12 cy=12 r=10 fill=none stroke=currentColor stroke-width=1.6 /><text id=n x=12 y=16 text-anchor=middle font-size=12>4</text></svg>Count-in</button>
+<button id=click><svg viewBox="0 0 24 24"><path fill=none stroke=currentColor stroke-width=1.7 d="M3 21 9 3h6l6 18zM12 16V4"/><circle cx=12 cy=16 r=2 /></svg>Click</button>
+<button id=save><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 3h13l5 5v13H3zM7 3v6h9V3M7 21v-7h10v7"/></svg>Save</button><button id=zip hidden><svg viewBox="0 0 24 24"><path fill=none stroke=currentColor stroke-width=1.7 d="M5 2h10l4 4v16H5zM10 3h2m-1 3h2m-3 3h2m-1 3h2m-3 3h3v4h-3z"/></svg><span id=zipLabel>Save as ZIP</span></button></footer>
+</main><dialog id=signal aria-labelledby=signalTitle>
+<div class=row><h2 id=signalTitle>Connection</h2><button id=closeSignal>Done</button></div>
+<p id=quality>Measuring…</p>
+<div class="row stat">Round trip <output id=totalTime>—</output></div>
+<div class="row stat">Phone &amp; network estimate <output id=wifiTime>—</output></div>
+<div class="row stat">PC &amp; COOK <output id=hostTime>—</output></div>
+<div class="row stat">Slowest reply <output id=worstTime>—</output></div>
+<div class="row stat">Missed checks <output id=lost>—</output></div>
+<p id=hintText></p>
+<p>Times show how fast controls can respond. Headphone and mic delay are separate.</p>
+</dialog><dialog id=replaceZip aria-labelledby=replaceTitle>
+<h2 id=replaceTitle>Overwrite this ZIP?</h2>
+<b id=zipFile></b><span id=zipDir></span>
+<p>This will replace the saved session and audio in the original ZIP.</p>
+<form method=dialog class=row><button value=cancel id=cancelZip autofocus>Cancel</button><button id=overwrite value=replace>Overwrite</button></form>
+</dialog><dialog id=panel><div class=row><h2>Mixer</h2><button id=done>Done</button></div><div id=strips></div></dialog><div id=notice role=status></div>
+<script>
+const $=id=>document.getElementById(id),demo=true
+
+let state,track,clicks=4,active=null,waiting=false,online=false,timer,signature,ack=false
+const db=g=>g>0?Math.max(-60,Math.round(200*Math.log10(g))/10):-60
+const label=v=>+v<=-60?'−∞ dB':Number(v)+' dB'
+const time=t=>[Math.floor(t/60),Math.floor(t%60),Math.floor(t*100+.00001)%100].map(v=>String(v).padStart(2,'0')).join(':').replace(/:(\d\d)$/,'.$1')
+function note(msg){clearTimeout(timer);($('panel').open?$('panel'):document.body).append($('notice'));$('notice').textContent=msg;timer=setTimeout(()=>$('notice').textContent='',3200)}
+function panInk(hex){
+ const [r,g,b]=hex.slice(1).match(/../g).map(v=>parseInt(v,16))
+ return r>=g && g>b && r-b>24 ? '#64dfff' : '#ffbc57'
+}
+function paint(el,ink){
+ if(ink)el.style.setProperty('--ink',ink)
+ const end=100*(el.value-el.min)/(el.max-el.min)
+ const start=el.min==='-1'?50:0
+ el.style.setProperty('--from',Math.min(start,end)+'%')
+ el.style.setProperty('--to',Math.max(start,end)+'%')
+}
+const panText=x=>Math.round(Math.abs(x)*100) ? (x<0?'L ':'R ')+Math.round(Math.abs(x)*100) : 'C'
+function drawRuler(){
+ const el=$('scrub'),duration=+el.max
+ el.style.setProperty('--pct',(100*el.value/duration)+'%')
+ if($('ruler').dataset.duration===el.max)return
+ $('ruler').dataset.duration=el.max
+ Array.from($('ruler').children).forEach((v,i)=>{v.textContent=time(Math.round(duration*i/4)).slice(0,-3)})
+}
+let lastZip=''
+function render(s){
+ const packing=s.zipStatus==='packing'
+ if($('replaceZip').open&&(zipPrompt?.project!==s.project||s.rec||packing))$('replaceZip').close('cancel')
+ $('zip').hidden=!demo&&!s.zipStatus
+ $('zip').disabled=!!(s.rec||s.busy||packing)
+ $('zipLabel').textContent=packing?'Packing…':'Save as ZIP'
+ if(s.zipId&&lastZip!==s.zipId+s.zipStatus){
+  lastZip=s.zipId+s.zipStatus
+  if(packing)note('Packing project and audio…')
+  if(s.zipStatus==='saved')note('Saved to '+(s.zipPath||'Documents / COOK Exports / '+s.zipName))
+  if(s.zipStatus==='failed')note(s.zipError||'Could not save ZIP. Check COOK.')
+ }
+ for(const button of $('jumps').children)button.disabled=!!s.rec
+ state=s;online=true;track=s.tracks[s.selected]||s.tracks[0]
+ const typical=median(readings.slice(-9).filter(r=>!r.fault).map(r=>r.rtt))
+ $('link').textContent=demo?'Demo':'Connected'
+ $('link').dataset.ms=typical==null?'':ms(typical)
+ $('link').className=typical>150?'good slow':'good'
+ $('channel').style.setProperty('--track',track?.colour||'#8b92ff')
+ $('arm').textContent=track?.arm?'Armed':'Arm'
+ $('title').textContent=s.name||'Untitled'
+ $('status').textContent=s.count?'Count-in':s.rec?'Recording · tap red to punch out':s.busy?'Finishing take':s.play?'Playing':track?.arm?'Monitoring':'Stopped'
+ $('status').className=s.rec?'hot':''
+ $('clock').textContent=time(active===$('scrub')||seeking?+$('scrub').value:s.pos)
+ $('bar').textContent='Bar '+s.bar;$('bpm').textContent=Math.round(s.tempo*10)/10+' BPM'
+ if(active!==$('scrub')&&!seeking){$('scrub').max=s.duration;$('scrub').value=s.pos}
+ drawRuler()
+ const peak=track?.peak||0
+ $('meter').style.setProperty('--peak',(100+db(peak)*100/60)+'%')
+ $('meter').style.setProperty('--green',peak>=1?'#ff4225':'#52f79b')
+ const sig=JSON.stringify(s.tracks.map(t=>[t.id,t.name]))
+ if(sig!==signature){signature=sig;$('track').replaceChildren(...s.tracks.map((t,i)=>new Option(t.name||'Track '+(i+1),t.id)));buildMixer(s)}
+ if(track)$('track').value=track.id
+ for(const [id,on] of Object.entries({arm:track?.arm,play:s.play,click:s.click,count:clicks}))$(id).classList.toggle('on',!!on)
+ $('rec').className=s.rec?'live':''
+ for(const id of ['track','arm','gain','start','scrub','click','play','save','retake','replay','mix'])$(id).disabled=s.rec||((id==='retake'||id==='replay')&&s.cue<0)
+ if(s.rec)$('panel').close()
+ if(active!==$('gain')){$('gain').value=db(track?.gain);$('db').textContent=label(db(track?.gain))}
+ paint($('gain'),track?.colour||'#52f79b')
+ if($('panel').open)updateMixer(s)
+}
+function bind(el,fn,preview){
+ el.onpointerdown=()=>active=el;el.oninput=()=>{active=el;paint(el);preview(+el.value)}
+ el.onchange=()=>{active=null;fn(+el.value)}
+ el.onpointercancel=el.onblur=()=>active=null
+ el.onpointerup=()=>setTimeout(()=>{if(active===el)active=null},50)
+}
+function buildMixer(s){
+ $('strips').replaceChildren()
+ for(const t of [{id:'',name:'Master'},...s.tracks]){
+ let row=document.createElement('section');row.className='strip'
+ row.innerHTML='<div class=row><button class=name></button><button aria-label=Mute>Mute</button><button aria-label=Solo>Solo</button></div><div class=row><input aria-label=Volume type=range min=-60 max=12 step=.5><small></small></div><div class=row><label>Pan</label><input aria-label=Pan type=range min=-1 max=1 step=.01><small></small></div>'
+ let [name,mute,solo]=row.querySelectorAll('button'),[gain,pan]=row.querySelectorAll('input')
+ name.textContent=t.name||'Audio'
+ if(t.id){
+ name.onclick=()=>{$('panel').close();act('select',0,t.id)}
+ for(let [b,k] of [[mute,'mute'],[solo,'solo']])b.onclick=()=>act(k,+!b.classList.contains('on'),t.id)
+ bind(pan,x=>act('pan',x,t.id),x=>pan.nextSibling.textContent=panText(x))
+ }else{mute.remove();solo.remove();name.disabled=true;name.style.opacity=1;gain.max=0;pan.parentNode.remove()}
+ bind(gain,x=>act(t.id?'gain':'master',x,t.id),x=>gain.nextSibling.textContent=label(x))
+ $('strips').append(row)
+ }}
+function updateMixer(s){
+ Array.from($('strips').children).forEach((row,i)=>{
+ const t=i?s.tracks[i-1]:{gain:s.master},[name,mute,solo]=row.querySelectorAll('button'),[gain,pan]=row.querySelectorAll('input')
+ const color=t.colour||'#52f79b',accent=panInk(color)
+ row.style.setProperty('--track',color)
+ row.style.setProperty('--pan',accent)
+ name.classList.toggle('on',i===s.selected+1)
+ mute?.classList.toggle('on',!!t.mute);solo?.classList.toggle('on',!!t.solo)
+ if(active!==gain){gain.value=db(t.gain);gain.nextSibling.textContent=label(db(t.gain))}
+ if(pan&&active!==pan){pan.value=t.pan;pan.nextSibling.textContent=panText(t.pan)}
+ paint(gain,color);if(pan)paint(pan,accent)
+ })
+}
+const readings=[]
+function measure(rtt,pc,fault){
+ const now=performance.now()
+ readings.push({now,rtt,pc,fault})
+ while(readings.length>80||readings[0].now<now-30000)readings.shift()
+ if($('signal').open)showStats()
+}
+function median(list){
+ if(!list.length)return null
+ return list.sort((a,b)=>a-b)[Math.floor(list.length/2)]
+}
+function ms(v){return v==null?'—':Math.round(v)+' ms'}
+function showStats(){
+ const good=readings.filter(v=>!v.fault)
+ const measured=good.filter(v=>v.pc!=null)
+ const rtt=median(good.map(v=>v.rtt)),pc=median(measured.map(v=>v.pc))
+ const wifi=median(measured.map(v=>Math.max(0,v.rtt-v.pc)))
+ const failed=readings.length-good.length
+ const high=good.length?Math.max(...good.map(v=>v.rtt)):null
+ $('totalTime').textContent=ms(rtt);$('hostTime').textContent=ms(pc);$('wifiTime').textContent=ms(wifi)
+ $('worstTime').textContent=ms(high);$('lost').textContent=failed+' / '+readings.length
+ $('quality').textContent=demo?'Demo · no network readings':!paired?'Scan the current QR code':!online?'Waiting for connection':!good.length?'Measuring…':rtt>150?'Slow response':failed||high>Math.max(180,rtt*3)?'Intermittent delays':'Connected'
+ const last=readings[readings.length-1]
+ $('hintText').textContent=demo?'This demo uses a simulated session. Install Remote on your PC to connect to COOK.':!paired?'The previous pairing link expired.':last?.fault===503?'The phone reached Remote. Open the updated COOK on your PC. Remote connects automatically.':last?.fault?'The phone missed a reply. Check Wi-Fi and the pairing window.':pc>60&&pc>wifi?'Most of the delay is on the PC. Check COOK for an open dialog or heavy processing.':wifi>90?'Most of the delay is outside COOK. Try moving closer to the router.':'Typical times use the median of recent status checks. The estimate includes phone processing and Wi-Fi.'
+}
+$('link').onclick=()=>{showStats();$('signal').showModal()}
+$('closeSignal').onclick=()=>$('signal').close()
+async function request(op,x=0,id=track?.id||''){
+ return simulate(op,x,id)
+}
+let readController=null
+function cancelRead(){
+ if(readController){readController.abort();readController=null}
+}
+let polling=null,misses=0,paired=true,refreshTimer
+let zipPrompt
+function askZip(r,op,project){
+ const path=r.confirmZip.replaceAll('\\','/')
+ const slash=path.lastIndexOf('/')
+ $('zipFile').textContent=path.slice(slash+1)
+ $('zipDir').textContent=path.slice(0,slash)
+ zipPrompt={op,project,id:r.confirmationId}
+ $('replaceZip').returnValue='cancel'
+ $('replaceZip').showModal()
+}
+$('replaceZip').onclose=()=>{
+ const q=zipPrompt
+ zipPrompt=null
+ if(!q||$('replaceZip').returnValue!=='replace')return
+ if(!online||q.project!==state.project||state.rec)return note('Session changed. Check COOK before saving.')
+ act(q.op+'Confirmed',0,q.id)
+}
+async function act(op,x,id){
+ if(!online)return note(paired?'Waiting for COOK':'Scan the current QR code')
+ if(waiting)return note('Command pending. Check transport.')
+ waiting=true
+ cancelRead()
+ try{
+ const r=await request(op,x,id)
+ if(r.confirmZip)return askZip(r,op,state.project)
+ if(r.error)note(r.error);else{misses=0;render(r);if(op==='save'||op==='saveConfirmed')note(demo?'Demo only':'Project saved')}
+ }catch(e){disconnect(e);note('Check desktop before retrying')}finally{
+  waiting=false
+  if(!polling&&!document.hidden&&paired){clearTimeout(refreshTimer);refreshTimer=setTimeout(poll,online?90:300)}
+ }
+}
+function disconnect(e){
+ online=false
+ if($('replaceZip').open)$('replaceZip').close('cancel')
+ destination=null
+ if(e?.status===403)paired=false
+ $('link').textContent=paired?'Offline':'Re-pair'
+ $('link').className='hot'
+ $('status').textContent=!paired?'Scan the current QR code':e?.status===503?'Waiting for COOK on your PC':'Check Wi-Fi and the Remote window'
+ $('panel').close()
+}
+async function refresh(){
+ const controller=readController=new AbortController()
+ try{
+  const next=await request('state',0,'',controller)
+  if(readController!==controller)return
+  render(next)
+  misses=0
+ }catch(e){
+  if(readController!==controller)return
+  measure(null,null,e.status||-1)
+  if(e.status===403||++misses>=3||!online)disconnect(e)
+  else if(misses===2){$('link').textContent='Retrying';$('link').className=''}
+ }finally{
+  if(readController===controller)readController=null
+  if($('signal').open)showStats()
+ }
+}
+async function poll(){
+ clearTimeout(refreshTimer)
+ if(!paired||document.hidden)return
+ if(!waiting&&!polling){
+  polling=refresh()
+  await polling
+  polling=null
+ }
+ if(paired&&!document.hidden&&!waiting){
+  const interval=state?.play||track?.arm?120:380
+  refreshTimer=setTimeout(poll,misses?Math.min(1400,160*misses):interval)
+ }
+}
+document.addEventListener('visibilitychange',()=>{
+ clearTimeout(refreshTimer)
+ if(document.hidden)cancelRead()
+ else if(!polling)poll()
+})
+window.addEventListener('online',()=>{if(!polling&&!waiting)poll()})
+window.addEventListener('pageshow',e=>{if(e.persisted&&!polling&&!waiting)poll()})
+$('track').onchange=e=>act('select',0,e.target.value)
+$('arm').onclick=()=>act('arm',+!track?.arm)
+$('mix').onclick=()=>{if(online){$('panel').showModal();updateMixer(state)}}
+$('done').onclick=()=>$('panel').close()
+bind($('gain'),x=>act('gain',x),x=>$('db').textContent=label(x))
+let seeking=false, destination=null
+async function scrubTo(x){
+ if(!online||state.rec)return
+ destination={x,project:state.project}
+ if(seeking)return
+ seeking=true
+ try{
+  while(destination&&online&&!state.rec&&state.project===destination.project){
+   if(waiting){await new Promise(r=>setTimeout(r,30));continue}
+   const target=destination
+   destination=null
+   await act('seek',target.x)
+   if(active===$('scrub'))await new Promise(r=>setTimeout(r,85))
+  }
+ }finally{seeking=false;destination=null}
+}
+bind($('scrub'),scrubTo,x=>{drawRuler();$('clock').textContent=time(x);scrubTo(x)})
+$('start').onclick=()=>act('seek',0)
+for(const b of document.querySelectorAll('[data-bars]')){
+ const step=Number(b.dataset.bars)
+ b.setAttribute('aria-label',(step<0?'Back ':'Forward ')+Math.abs(step)+(Math.abs(step)===1?' bar':' bars'))
+ b.onclick=()=>act('jump',step)
+}
+$('rec').onclick=()=>act(state?.rec?'out':'record',clicks)
+$('retake').onclick=()=>{if(ack||confirm('Record from the last start? Overlapping audio is replaced on the timeline. The old file stays on disk.')){ack=true;act('retake',clicks)}}
+$('zip').onclick=()=>demo?note('Demo only · ZIP saves to Documents / COOK Exports'):act('zip')
+for(let op of ['stop','play','replay','save'])$(op).onclick=()=>act(op)
+$('click').onclick=()=>act('click',+!state?.click)
+$('count').onclick=()=>{clicks=({0:2,2:4,4:8,8:0})[clicks];$('n').textContent=clicks;$('count').classList.toggle('on',!!clicks)}
+let last=performance.now(),until=0
+function simulate(op,x,id){
+ const s=state||{name:'Midnight Drive',pos:14.2,tempo:120,duration:180,master:.8,selected:0,cue:8,tracks:['Lead Vocal','Doubles','Ad-libs','Beat'].map((name,i)=>({id:String(i),name,colour:['#ad87ff','#ffad42','#49d3cf','#f56592'][i],arm:i===0,gain:1,pan:0,peak:i?0:.17}))}
+ const t=s.tracks.find(v=>v.id===id),now=performance.now()
+ if(s.play&&now>until)s.pos+=Math.max(0,now-Math.max(last,until))/1000
+ last=now
+ if(op==='select')s.selected=s.tracks.indexOf(t)
+ if(op==='seek')s.pos=x
+ if(op==='jump')s.pos+=x*2
+ if(op==='play')s.play=true
+ if(op==='stop'||op==='out'){s.rec=false;s.play=op==='out';until=0}
+ if(op==='replay'||op==='retake'){s.pos=s.cue;s.play=op==='replay'}
+ if(op==='record'||op==='retake'){if(!t?.arm)return {error:'Arm this track first'};until=now+(s.play?0:x*500);s.cue=s.pos;s.play=s.rec=true}
+ if(op==='click')s.click=x
+ if(['arm','solo','mute','pan'].includes(op))t[op]=x
+ if(op==='gain')t.gain=10**(x/20)
+ if(op==='master')s.master=10**(x/20)
+ s.count=now<until;s.pos=Math.min(s.duration,Math.max(0,s.pos));s.bar=1+Math.floor(s.pos/2);return s
+}
+poll()
+</script></html>
