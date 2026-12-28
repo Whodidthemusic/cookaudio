@@ -24,6 +24,7 @@
         <a class="nav-link" href="#features">Features</a>
         <a class="nav-link" href="#about">About</a>
         <a class="nav-link" href="./feedback/">Feedback</a>
+        <a class="nav-link donate" id="donate" href="https://cash.app/$whoingodsname" rel="noopener">Support</a>
       </nav>
     </header>
     <main id="main">
@@ -327,20 +328,24 @@
       <p>Your ability to create shouldn’t be dictated by your ability to afford another subscription. COOK is my contribution to the culture.</p>
       <p><strong>Made by a creative. Built for creatives.</strong><br>— Whoingodsname, Creator of COOK</p>
       <p class="about-offer">COOK will always be subscription free.</p>
+      <a class="download ghost donate-open" href="https://cash.app/$whoingodsname" rel="noopener">Support COOK</a>
     </section>
     <p class="credit"><a style="color:#4da3ff" href="https://www.instagram.com/cookaudio/" rel="noopener" aria-label="Cook Audio on Instagram"><svg class="ig" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-2px;margin-right:5px"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg>@cookaudio</a> &#183; Developed by <a style="color:#4da3ff" href="https://www.instagram.com/whoingodsname/" rel="noopener" aria-label="whoingodsname on Instagram"><svg class="ig" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="vertical-align:-2px;margin-right:5px"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg>@whoingodsname</a> &#183; <a style="color:#4da3ff" href="./manual/">Manual</a></p>
   </div>
-  <dialog id="mac-dialog" aria-labelledby="mac-title" aria-describedby="mac-text">
+  <dialog id="donate-dialog" aria-labelledby="donate-title" aria-describedby="donate-text">
     <form method="dialog">
-      <h2 id="mac-title">macOS Beta First-Launch Note</h2>
-      <p id="mac-text">Drag COOK.app to Applications. Because this is a pre-release beta build, macOS may block the first launch &mdash; open System Settings &rarr; Privacy &amp; Security and click Open Anyway (or run <code>xattr -dr com.apple.quarantine /Applications/COOK.app</code> in Terminal).</p>
+      <h2 id="donate-title">Keep the stove on</h2>
+      <p id="donate-text">COOK is built by one person, not a corporation. If it helps you make something, send what feels right.</p>
+      <img class="qr" src="./assets/cashapp-qr.svg" width="220" height="220" alt="QR code that opens Cash App for $whoingodsname">
+      <p class="cashtag">$whoingodsname</p>
       <div class="donate-actions">
-        <a class="download" id="mac-go" href="https://downloads.cookaudio.app/COOK-20.6-Beta-macOS.dmg">Download for Mac</a>
+        <a class="download" href="https://cash.app/$whoingodsname" rel="noopener">Open Cash App</a>
         <button class="dismiss ghost" autofocus>Close</button>
       </div>
     </form>
   </dialog>
   <script src="./mac.js" defer></script>
+  <script src="./donate.js" defer></script>
   <script src="./counter.js" defer></script>
   <script src="./live.js" defer></script>
 </body>
