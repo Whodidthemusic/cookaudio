@@ -131,7 +131,23 @@
           <section id="voyd" aria-labelledby="voyd-title">
             <style>
               #voyd{width:min(100%,clamp(620px,46vw,760px));margin-inline:auto;scroll-margin-top:16px}
-              #voyd .zoom{margin-bottom:clamp(14px,1.6vw,26px)}
+              #voyd-stage{aspect-ratio:1102/906;margin-bottom:clamp(14px,1.6vw,26px)}
+              #voyd-preview{position:relative;border:1px solid var(--line);border-radius:6px;background:#030506}
+              #voyd-preview .shot{border:0}
+              #voyd-preview canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+              #voyd-motion{position:absolute;left:87.455%;top:3.65%;transform:translate(-50%,-50%);width:3.28%;aspect-ratio:1;min-width:16px;border:1px solid #388e59;padding:0;background:#030506;color:#14ff64}
+              #voyd-motion::before{content:"";position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max(100%,32px);aspect-ratio:1}
+              #voyd-motion::after{content:"";display:block;margin:auto;width:31%;height:44%;background:currentColor;clip-path:polygon(0 0,33% 0,33% 100%,67% 100%,67% 0,100% 0,100% 100%,0 100%)}
+              #voyd-motion[data-paused]::after{width:43%;height:52%;clip-path:polygon(8% 0,100% 50%,8% 100%)}
+              #voyd-motion:is(:hover,:focus-visible){color:#030506;background:#14ff64}
+              #voyd-zoom{box-sizing:border-box;width:min(1102px,calc(100vw - 16px));max-width:none;max-height:94vh;max-height:94dvh;padding:0;border:0;background:#030506;overscroll-behavior:contain}
+              #voyd-zoom::backdrop{background:rgb(0 0 0/.88)}
+              #voyd-zoom .zoom{cursor:zoom-out}
+              #voyd-zoom .voyd-close{position:sticky;top:0;z-index:1;text-align:right;background:#030506}
+              #voyd-zoom button[value="close"]{padding:10px 16px;background:none;color:var(--ink);border:0;font-weight:700;outline-offset:-4px}
+              #voyd-zoom .voyd-scroll{overflow-x:auto}
+              @media(min-width:821px){#voyd-zoom{width:min(1102px,calc(100vw - 16px),max(850px,114dvh - 52px))}}
+              @media(max-width:820px){#voyd-zoom #voyd-preview{width:1102px}}
               #voyd h2{font:900 clamp(56px,6.4vw,110px)/.93 var(--display);letter-spacing:-.015em}
               #voyd .voyd-tag{font:900 clamp(26px,2.7vw,46px)/1.05 var(--display);color:#1aff67;text-transform:uppercase;margin-top:10px}
               #voyd .voyd-info{text-wrap:pretty;font-size:clamp(17px,1.4vw,23px);line-height:1.48;color:#dedddc;margin:16px 0}
@@ -140,9 +156,19 @@
               @media(min-width:821px){#voyd{text-align:center}#voyd .voyd-info{text-wrap:balance}}
               @media(max-width:820px){#voyd .download{padding-inline:12px;font-size:clamp(14px,4vw,17px)}}
             </style>
-            <a class="zoom" href="./assets/voyd-022.png?v=2" target="_blank" rel="noopener" aria-label="Open the full-size VOYD interface">
-              <img class="shot" src="./assets/voyd-022.png?v=2" alt="VOYD synth with a green granular display, MENACE dial and arpeggiator" width="1100" height="904" loading="lazy" decoding="async">
-            </a>
+            <div id="voyd-stage">
+              <div id="voyd-preview">
+                <a class="zoom" href="./assets/voyd-022.png?v=2" target="_blank" rel="noopener" aria-label="Open the full-size VOYD interface">
+                  <img class="shot" src="./assets/voyd-022.png?v=2" alt="VOYD synth with a green granular display, MENACE dial and arpeggiator" width="1100" height="904" loading="lazy" decoding="async">
+                </a>
+                <button type="button" id="voyd-motion" aria-label="Pause VOYD animation" hidden></button>
+              </div>
+            </div>
+            <dialog id="voyd-zoom" aria-label="Full-size VOYD interface">
+              <form method="dialog" class="voyd-close"><button value="close" autofocus>Close ×</button></form>
+              <div class="voyd-scroll"></div>
+            </dialog>
+            <script src="./assets/voyd-motion.js" defer></script>
             <div>
               <h2 id="voyd-title">VOYD</h2>
               <p class="voyd-tag">Get lost in the VOYD.</p>
