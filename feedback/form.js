@@ -3,7 +3,6 @@ const hint = document.getElementById('details-hint');
 
 function updateType() {
   const category = form.elements.Type.value;
-  form.elements._subject.value = 'COOK · ' + category;
   hint.textContent = category === 'Bug report'
     ? 'What did you do, what happened, and what did you expect? Include your COOK version if you know it.'
     : 'What would you like to do in COOK, and how would it help your workflow?';
@@ -21,22 +20,21 @@ if (window.fetch && window.AbortController) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (send.disabled) return;
-    const payload = Object.fromEntries(new FormData(form));
-    const endpoint = new URL(form.action);
-    endpoint.pathname = '/ajax' + endpoint.pathname;
+    const box = form.elements;
+    const payload = { type: box.Type.value, title: box.Title.value, details: box.Details.value, email: box.email.value, website: box.website.value };
     send.disabled = true;
     status.textContent = 'Sending…';
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(form.action, {
         method: 'POST',
         headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
         body: JSON.stringify(payload),
         signal: controller.signal
       });
       const result = await response.json();
-      if (!response.ok || String(result.success) !== 'true') throw new Error('Submission unconfirmed');
+      if (!response.ok || result.ok !== true) throw new Error('Submission unconfirmed');
       location.assign('./thanks.html');
     } catch {
       status.textContent = 'Delivery could not be confirmed. Your feedback is still here. Please try again.';

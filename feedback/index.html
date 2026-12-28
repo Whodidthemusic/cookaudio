@@ -18,11 +18,8 @@
     </header>
     <main id="main" class="feedback-page">
       <h1>Feedback</h1>
-      <form class="feedback-form" action="https://formsubmit.co/b5789044589462013bdea8e21c611bc3" method="post">
-        <input type="hidden" name="_subject" value="COOK · Website feedback">
-        <input type="hidden" name="_next" value="https://cookaudio.app/feedback/thanks.html">
-        <input type="hidden" name="_template" value="table">
-        <div hidden><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-label="Leave blank"></div>
+      <form class="feedback-form" action="https://feedback.cookaudio.app/send" method="post">
+        <div hidden><input type="text" name="website" tabindex="-1" autocomplete="off" aria-label="Leave blank"></div>
         <fieldset><legend>What are you sending?</legend>
           <div class="type-options">
             <label><input type="radio" name="Type" value="Bug report" checked> Bug report</label>
@@ -39,10 +36,11 @@
         <p class="field-help" id="reply-hint">Include it if we can follow up.</p>
         <button class="download" type="submit">Send feedback</button>
         <p id="send-status" role="status" aria-live="polite"></p>
-        <p class="delivery-note">Sent to the COOK team via FormSubmit.</p>
+        <p class="delivery-note">Goes straight to the COOK inbox. Read the <a href="../privacy/">privacy page</a>.</p>
       </form>
     </main>
   </div>
-  <script src="./form.js" defer></script>
+  <noscript><p>Sending feedback needs JavaScript turned on.</p></noscript>
+  <script src="./form.js?v=2" defer></script>
 </body>
 </html>
