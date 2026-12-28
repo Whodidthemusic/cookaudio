@@ -165,3 +165,5 @@ h1{line-height:.8}
 .what-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:clamp(18px,2.6vw,44px);margin-top:clamp(26px,2.8vw,48px)}
 .what h3{margin:0;font:900 clamp(24px,2.2vw,38px)/1 var(--display);text-transform:uppercase;letter-spacing:-.01em;color:#ffbd63}
 .what-grid p{margin:10px 0 0;color:var(--muted);font-size:clamp(16px,1.15vw,20px);line-height:1.5;letter-spacing:-.017em}
+/* Phones: the menu sits on its own row under the logo, so Support never runs off the edge. */
+@media(max-width:520px){header{flex-wrap:wrap}.header-links{width:100%;justify-content:space-between;gap:4px}}
