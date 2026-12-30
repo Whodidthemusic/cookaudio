@@ -3,12 +3,14 @@
 const counterLine = document.getElementById('download-count');
 const downloadLink = document.getElementById('download');
 const counterApi = 'https://count.cookaudio.app';
-let downloads = null;
+// Historical downloads confirmed by the site owner on 2026-12-30, missing from the API.
+// Remove this adjustment if these downloads are ever imported into the counter service.
+const missedCookDownloads = 213;
 
 function showDownloads(n) {
   if (!counterLine || !Number.isFinite(n)) return;
-  downloads = n;
-  counterLine.querySelector('strong').textContent = n.toLocaleString('en-US');
+  const total = n + missedCookDownloads;
+  counterLine.querySelector('strong').textContent = total.toLocaleString('en-US');
   counterLine.hidden = false;
 }
 
